@@ -20,6 +20,7 @@ def test_citation_cff_has_public_identity_and_no_placeholders() -> None:
     assert cff["version"] == "3.0.2"
     assert cff["date-released"] == "2026-12-25"
     assert cff["license"] == "MIT"
+    assert cff["doi"] == "10.5281/zenodo.25637595"
     author = cff["authors"][0]
     assert author["family-names"] == "Abdelaziz"
     assert author["given-names"] == "Mohamed Ibrahim"
@@ -29,7 +30,6 @@ def test_citation_cff_has_public_identity_and_no_placeholders() -> None:
     preferred = cff["preferred-citation"]
     assert preferred["type"] == "article"
     assert preferred["authors"][0]["family-names"] == "Abdelaziz"
-    assert "doi" not in cff
     assert cff["repository-code"] == "https://github.com/Mohamed2Elsherbiny/AMX-FL"
 
 
@@ -84,7 +84,7 @@ def test_codemeta_is_public_valid_and_placeholder_free() -> None:
         "manuscript"
     )
     assert meta["codeRepository"] == "https://github.com/Mohamed2Elsherbiny/AMX-FL"
-    assert "identifier" not in meta
+    assert meta["identifier"] == "https://doi.org/10.5281/zenodo.25637595"
 
 
 def test_readme_matches_v2_results_and_public_release_status() -> None:

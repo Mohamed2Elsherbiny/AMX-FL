@@ -15,8 +15,19 @@ evaluation/statistics outputs, and the AMX-FL 2.0 framework (`src/amxfl/`).
 **Author:** Mohamed Ibrahim Abdelaziz (Independent Researcher) —
 ORCID [0009-0008-9652-2159](https://orcid.org/0009-0008-9652-2159).
 Public citation metadata is in `CITATION.cff` and `codemeta.json`. The public
-source repository is [GitHub](https://github.com/Mohamed2Elsherbiny/AMX-FL);
-a DOI will be added after Zenodo confirms the archived version.
+source repository is [GitHub](https://github.com/Mohamed2Elsherbiny/AMX-FL).
+The v3.0.2 archive is on [Zenodo](https://doi.org/10.5281/zenodo.25637595);
+its concept DOI, which resolves to the latest version, is
+[10.5281/zenodo.25637594](https://doi.org/10.5281/zenodo.25637594).
+
+## Citation
+
+> Abdelaziz, M. I. (2026). *Designing an Agentic Moderator for Immersive
+> Flipped Learning: The Retrieve-Augmented Reflection (RAR) Architecture*
+> (v3.0.2). Zenodo. https://doi.org/10.5281/zenodo.25637595
+
+Use the version DOI above to cite this exact archive; use the concept DOI to
+refer to the record across versions.
 
 ---
 

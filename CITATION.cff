@@ -33,7 +33,7 @@ date-released: "2026-12-25"
 # See LICENSE and DATA_PROVENANCE.md.
 license: MIT
 repository-code: "https://github.com/Mohamed2Elsherbiny/AMX-FL"
-# Add the DOI only after Zenodo confirms the archived version and identifier.
+doi: "10.5281/zenodo.25637595"
 preferred-citation:
   type: article
   title: >-
