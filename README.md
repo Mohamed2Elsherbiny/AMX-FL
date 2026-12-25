@@ -29,7 +29,7 @@ is created.
 ├── CITATION.cff               # machine-readable citation metadata
 ├── codemeta.json              # CodeMeta software metadata
 ├── DATA_PROVENANCE.md         # dataset/model provenance and third-party attribution
-├── pyproject.toml             # AMX-FL 2.0 package metadata
+├── pyproject.toml             # AMX-FL 3.0 package metadata
 │
 ├── src/amxfl/                 # AMX-FL 2.0 framework (M1–M5)
 │   ├── core/                  # contracts, state, events, registry, store

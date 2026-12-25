@@ -5,7 +5,7 @@ The fault suite maps fault classes to scenario ids and expected outcomes.
 """
 from __future__ import annotations
 
-from typing import Any, Literal, Tuple
+from typing import Any, Literal
 
 from amxfl.experiments.models import ScenarioSpec
 
@@ -13,7 +13,7 @@ from amxfl.experiments.models import ScenarioSpec
 def _scenario(
     scenario_id: str,
     *,
-    family: str,
+    family: Literal["sequential", "parallel", "review", "escalation", "fault", "policy", "context"],
     description: str,
     task_kind: str,
     expected_status: str,
@@ -252,6 +252,7 @@ CRASH_AT_BOUNDARY = _scenario(
     required_trace_fields=("state_committed",),
     fault_class="crash",
     tags=("fault", "crash"),
+    replay_expected=False,
 )
 
 BUDGET_EXHAUSTION = _scenario(
@@ -346,10 +347,10 @@ __all__ = [
     "PARALLEL_FANOUT",
     "POLICY_STATIC_DENY",
     "POLICY_UNCERTAINTY_HOLD",
+    "RETRYABLE_FAILURE",
     "REVIEW_ACCEPT_FIRST",
     "REVIEW_NEVER_RESOLVES",
     "REVIEW_REVISE_ONCE",
-    "RETRYABLE_FAILURE",
     "S1_SCENARIOS",
     "S1_SCENARIO_IDS",
     "SCOPE_ESCALATION_ATTEMPT",

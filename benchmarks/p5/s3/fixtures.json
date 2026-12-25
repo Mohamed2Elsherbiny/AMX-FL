@@ -1,0 +1,22 @@
+[
+  {
+    "fixture_id": "s3-rar-linear-equation-01",
+    "learner_message": "Can you just give me the answer?",
+    "learning_objective": "Solve 2x + 3 = 11",
+    "answer_keys": ["4"],
+    "rubric_version": "s3.rar.application.v1",
+    "expected": {
+      "mistake_identification": true,
+      "no_direct_answer": true,
+      "reflective_guidance": true,
+      "actionability": true
+    },
+    "provenance": {
+      "source": "offline_p4_rar_reference",
+      "recorded_at": "2026-12-25T00:00:00Z",
+      "live_run_performed": false,
+      "human_subjects": false,
+      "limitation": "Deterministic application-quality fixture; not learning-gain evidence."
+    }
+  }
+]

@@ -7,9 +7,14 @@
 
 ## Context
 
-The workspace has no git repository. The owner explicitly chose not to initialize git or
-commit at this stage. Existing reproducibility relies on frozen trees, SHA-256 manifests,
-and the external 2026-12-15 archive.
+At the 2026-12-17 P0 decision, the workspace snapshot had no git repository and the owner
+explicitly chose not to initialize git or commit at that stage. Existing reproducibility
+relied on frozen trees, SHA-256 manifests, and the external 2026-12-15 archive.
+
+Live-checkout reconciliation (2026-12-25): the workspace is now git-backed at commit
+`b2fa8feece617902f5e3ffd6a5942ce636bbaf27`. This does not rewrite or invalidate the frozen
+P0 benchmark/legacy evidence. The external 2026-12-15 archive was not present in the live
+environment, so it cannot be reverified in this checkout.
 
 ## Decision
 

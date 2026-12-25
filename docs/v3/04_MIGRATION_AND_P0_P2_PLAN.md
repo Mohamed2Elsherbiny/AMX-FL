@@ -21,7 +21,7 @@
 | Frozen v3 manifest | `benchmarks/v3/SHA256SUMS` verifies. |
 | Frozen legacy manifest | `legacy/SHA256SUMS` verifies. |
 | External 2.0/1.x baseline archive | `/home/melsherbiny/projects/VRChat-main-baseline-2026-12-15.tar.gz` verifies at SHA-256 `359ab6043e552aaf5d8bb43669d42ab400273c5f776658839d80cb280e69b4ad`. |
-| Version control | Workspace is **not a git repository**. |
+| Version control (P0 snapshot) | The P0 workspace snapshot was recorded as **not a git repository**; the live 2026-12-25 checkout is now git-backed at baseline commit `b2fa8feece617902f5e3ffd6a5942ce636bbaf27`. |
 | Proposal file | `AMX FL 3 0 Upgraded project.md` is now present and was used to reconcile this P0 package. |
 
 No source, test, benchmark, legacy, paper, or release-draft file was modified for P0.

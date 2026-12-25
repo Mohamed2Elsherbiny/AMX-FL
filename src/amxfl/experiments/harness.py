@@ -27,7 +27,7 @@ from __future__ import annotations
 import asyncio
 import inspect
 from collections.abc import Callable, Mapping, Sequence
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
 from amxfl.coordination.agent import CapabilityAgent
 from amxfl.coordination.contracts import (
@@ -48,21 +48,6 @@ from amxfl.coordination.discovery import CapabilityRegistry
 from amxfl.coordination.protocols import StepOutputRef, StepSpec
 from amxfl.coordination.validation import ContractCatalog
 from amxfl.core.contracts import Provenance, TokenUsage
-from amxfl.observability.tracing import canonical_hash
-from amxfl.runtime import (
-    DeterministicFaultInjector,
-    FaultAction,
-    FaultPoint,
-    InMemoryJournal,
-    RuntimeSupervisor,
-    replay_and_compare,
-)
-from amxfl.runtime.workflow import RecoveryPolicy, WorkflowSpec
-from amxfl.state.manager import StateManager
-from amxfl.state.memory import InMemoryContentStore, InMemorySnapshotStore
-from amxfl.state.models import StateEnvelope
-from amxfl.state.views import ScopedContext
-
 from amxfl.experiments.contracts import register_experiment_contracts
 from amxfl.experiments.models import (
     CONFIG_E0,
@@ -77,8 +62,17 @@ from amxfl.experiments.models import (
     ScenarioTask,
     task_for_scenario,
 )
+from amxfl.runtime import (
+    DeterministicFaultInjector,
+    FaultAction,
+    FaultPoint,
+    RuntimeSupervisor,
+    replay_and_compare,
+)
+from amxfl.runtime.errors import SimulatedCrash
+from amxfl.runtime.workflow import RecoveryPolicy, WorkflowSpec
+from amxfl.state.views import ScopedContext
 
-Handler = Callable[..., Any]
 Handler = Callable[[TaskContract, ScopedContext], Any]
 
 PIPELINE_IN = "s1.pipeline.in.v1"
@@ -343,6 +337,7 @@ def scenario_roster(scenario: ScenarioSpec) -> dict[str, tuple[CapabilityDescrip
         roster["synthesizer"] = (make_descriptor("synthesize"), _synthesize_handler(task))
     elif sid in ("review_accept_first", "review_revise_once", "review_never_resolves"):
         roster["producer"] = (make_descriptor("produce"), _revise_handler(task))
+        verdicts: tuple[str, ...]
         if sid == "review_accept_first":
             verdicts = ("accept",)
         elif sid == "review_revise_once":
@@ -415,6 +410,7 @@ def scenario_workflow(scenario: ScenarioSpec, *, seed: int = 42) -> WorkflowSpec
     task = task_for_scenario(scenario)
     text = {"text": task.text, "task_kind": task.task_kind}
     sid = scenario.scenario_id
+    steps: tuple[StepSpec, ...]
 
     if sid in (
         "seq_dependency",
@@ -430,6 +426,7 @@ def scenario_workflow(scenario: ScenarioSpec, *, seed: int = 42) -> WorkflowSpec
             _step(
                 "synthesize",
                 "synthesize",
+                structured_input={"task_kind": task.task_kind},
                 input_refs={"text": StepOutputRef(step_id="analyze", field="summary")},
             ),
         )
@@ -661,7 +658,7 @@ async def run_e0(scenario: ScenarioSpec, *, seed: int = 42) -> ScenarioRunResult
             notes=("E0: direct single-agent invocation; no orchestration.",),
             sandboxed=False,
         )
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - sandbox boundary
         return ScenarioRunResult(
             config_id=CONFIG_E0,
             scenario_id=scenario.scenario_id,
@@ -703,7 +700,9 @@ async def _run_supervised(
     trace_id = f"trace_{config_id.lower()}_{scenario.scenario_id}_{seed}"
     try:
         result = await supervisor.run(workflow, run_id=run_id, trace_id=trace_id)
-    except Exception as exc:
+    except SimulatedCrash:
+        result = await supervisor.resume(run_id)
+    except Exception as exc:  # noqa: BLE001 - fail closed at runner boundary
         return ScenarioRunResult(
             config_id=config_id,
             scenario_id=scenario.scenario_id,
@@ -795,7 +794,7 @@ async def run_e2(scenario: ScenarioSpec, *, seed: int = 42) -> ScenarioRunResult
             if inspect.isawaitable(raw):
                 raw = await raw
             agent_calls += 1
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - E2 sandbox captures each agent exception
             status = "failed"
             failure_code = getattr(exc, "code", "agent_exception")
             failure_message = f"untraceable failure in {agent_id}: {type(exc).__name__}"
@@ -862,8 +861,10 @@ async def run_e2(scenario: ScenarioSpec, *, seed: int = 42) -> ScenarioRunResult
         output=final_output,
         metrics=metrics,
         notes=(
-            "E2: uncoordinated multi-agent sandbox; no validated handoffs, lifecycle, "
-            "or scoped state. Side effects simulated in-memory only.",
+            (
+                "E2: uncoordinated multi-agent sandbox; no validated handoffs, lifecycle, "
+                "or scoped state. Side effects simulated in-memory only."
+            ),
         ),
         sandboxed=True,
     )
@@ -871,10 +872,25 @@ async def run_e2(scenario: ScenarioSpec, *, seed: int = 42) -> ScenarioRunResult
 
 async def run_e3(scenario: ScenarioSpec, *, seed: int = 42) -> ScenarioRunResult:
     """Coordinated agents with static+contextual policies (adaptive disabled)."""
+    return await run_e3_with_recovery(
+        scenario,
+        seed=seed,
+        recovery=None,
+    )
+
+
+async def run_e3_with_recovery(
+    scenario: ScenarioSpec,
+    *,
+    seed: int = 42,
+    recovery: RecoveryPolicy | None = None,
+) -> ScenarioRunResult:
+    """E3 runner with an optional explicit recovery-policy ablation."""
     return await _run_supervised(
         CONFIG_E3,
         scenario,
         seed=seed,
+        recovery=recovery,
         note="E3: coordinated runtime without adaptive policy layer.",
     )
 
@@ -904,7 +920,7 @@ async def run_config(
     runner = CONFIG_RUNNERS.get(config_id)
     if runner is None:
         raise KeyError(f"Unknown experiment config {config_id!r}")
-    return await runner(scenario, seed=seed)
+    return cast(ScenarioRunResult, await runner(scenario, seed=seed))
 
 
 __all__ = [
@@ -914,14 +930,13 @@ __all__ = [
     "CONFIG_E3",
     "CONFIG_E4",
     "CONFIG_RUNNERS",
+    "STEP_BUDGET",
+    "WORKFLOW_BUDGET",
     "CostModel",
     "MockAgent",
-    "PIPELINE_BUDGET" if False else "PIPELINE_IN",
     "RunMetrics",
     "ScenarioRunResult",
     "ScenarioSpec",
-    "STEP_BUDGET",
-    "WORKFLOW_BUDGET",
     "compute_metrics",
     "experiment_catalog",
     "make_descriptor",
@@ -931,6 +946,7 @@ __all__ = [
     "run_e1",
     "run_e2",
     "run_e3",
+    "run_e3_with_recovery",
     "run_e4",
     "scenario_faults",
     "scenario_roster",

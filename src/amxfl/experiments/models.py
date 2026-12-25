@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import ConfigDict, Field
+from pydantic import Field
 
 from amxfl.core.contracts import StrictModel
 
@@ -157,6 +157,8 @@ class RunMetrics(StrictModel):
     selected_actions: tuple[str, ...] = ()
     # Cost / overhead (deterministic ticks/tokens; no wall clock)
     latency_ticks: int = Field(default=0, ge=0)
+    wall_clock_ms: float | None = Field(default=None, ge=0.0)
+    profiling_mode: Literal["deterministic_ticks", "wall_clock"] = "deterministic_ticks"
     tokens: int = Field(default=0, ge=0)
     cost: float = Field(default=0.0, ge=0.0)
     model_calls: int = Field(default=0, ge=0)

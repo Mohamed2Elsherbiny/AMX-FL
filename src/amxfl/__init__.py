@@ -9,6 +9,9 @@ M4 adds deterministic versioned evaluation/statistics v2 tooling.
 M5 adds learner-data governance (auth, consent, retention, redaction, audit)
 and a transport-agnostic WebXR gateway adapter.
 """
+__version__ = "3.0.0"
+AMXFL_VERSION = __version__
+
 from amxfl.agents import (
     EquityMonitor,
     EquityReport,
@@ -17,6 +20,35 @@ from amxfl.agents import (
     PedagogicalEvaluator,
     RARModerator,
     compute_equity_report,
+)
+from amxfl.coordination import (
+    CapabilityDescriptor,
+    CapabilityRegistry,
+    CoordinationManager,
+    TaskContract,
+)
+from amxfl.runtime import (
+    RuntimeSupervisor,
+    WorkflowSpec,
+    replay_and_compare,
+)
+from amxfl.state import (
+    StateEnvelope,
+    StateManager,
+    StateProposal,
+)
+from amxfl.policies import (
+    LayeredPolicyEvaluator,
+    PolicyDecisionService,
+)
+from amxfl.domains.rar import (
+    RarWorkflowInput,
+    build_rar_workflow,
+)
+from amxfl.experiments import (
+    run_config,
+    run_s2_fixture,
+    run_s3_rar_fixture,
 )
 from amxfl.core.agent import BaseAgent, ValidationResult
 from amxfl.core.context import AgentContext, TurnRequest, TurnResult
@@ -140,6 +172,7 @@ from amxfl.validation.models import (
 from amxfl.validation.validator import CompositeResponseValidator
 
 __all__ = [
+    "AMXFL_VERSION",
     "AMXFL",
     "AMXFLSession",
     "AMXFLError",
@@ -252,4 +285,22 @@ __all__ = [
     "load_default_catalog",
     "new_id",
     "utcnow",
+    "__version__",
+    "CapabilityDescriptor",
+    "CapabilityRegistry",
+    "CoordinationManager",
+    "TaskContract",
+    "RuntimeSupervisor",
+    "WorkflowSpec",
+    "replay_and_compare",
+    "StateEnvelope",
+    "StateManager",
+    "StateProposal",
+    "LayeredPolicyEvaluator",
+    "PolicyDecisionService",
+    "RarWorkflowInput",
+    "build_rar_workflow",
+    "run_config",
+    "run_s2_fixture",
+    "run_s3_rar_fixture",
 ]

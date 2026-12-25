@@ -43,7 +43,10 @@ class PipelineInput(StrictModel):
 
 
 class PipelineOutput(StrictModel):
-    summary: str
+    summary: str = ""
+    text: str | None = None
+    confidence: float | None = None
+    misconception_count: int | None = None
     selected_action: str | None = None
     risk_level: int | None = None
     decision_id: str | None = None
@@ -103,22 +106,21 @@ def register_experiment_contracts(catalog: ContractCatalog) -> ContractCatalog:
 
 __all__ = [
     "CONTRACTS",
-    "CONTRACTS",
-    "EscalationInput",
-    "EscalationOutput",
-    "EXPERIMENT_CAPABILITY_VERSION",
     "ESCALATION_INPUT",
     "ESCALATION_OUTPUT",
+    "EXPERIMENT_CAPABILITY_VERSION",
     "FIXTURE_INPUT",
     "FIXTURE_OUTPUT",
-    "FixtureInput",
-    "FixtureOutput",
     "PIPELINE_INPUT",
     "PIPELINE_OUTPUT",
-    "PipelineInput",
-    "PipelineOutput",
     "REVIEW_INPUT",
     "REVIEW_OUTPUT",
+    "EscalationInput",
+    "EscalationOutput",
+    "FixtureInput",
+    "FixtureOutput",
+    "PipelineInput",
+    "PipelineOutput",
     "ReviewInput",
     "ReviewOutput",
     "register_experiment_contracts",

@@ -138,7 +138,7 @@ engineered heuristic, not a claim of human-like reflective cognition; framing it
 as a computational operationalization avoids over-stretching a human reflective
 theory onto an algorithmic mechanism.
 
-This paper makes four contributions.
+This paper makes five contributions.
 \begin{enumerate}
     \item \textit{An architectural design.} The AMX-FL system and its RAR
           moderator, positioned explicitly within the contemporary agentic-pattern
@@ -161,6 +161,11 @@ This paper makes four contributions.
           baseline, and (b)~a synthetic multi-party stress-test showing the equity
           mechanism raises participation entropy; a controlled human study is
           specified for group-level validation.
+    \item \textit{AMX-FL 3.0 coordination runtime.} A separate policy-governed
+              runtime generalizes the RAR reference implementation. It adds validated
+              capability contracts, bounded coordination protocols, scoped state,
+              supervised execution, replay, and offline P5 fault/ablation benchmarks.
+              This engineering evidence does not establish human learning effects.
 \end{enumerate}
 
 The remainder of this paper is organized as follows. Section~\ref{sec:related}
@@ -336,6 +341,34 @@ Kolb's experiential learning cycle \citep{kolb2014experiential}.
 within the synchronous session; the evaluator assesses pedagogical quality.}
 \label{fig:framework}
 \end{figure}
+
+\subsection{AMX-FL 3.0 Coordination-Control Runtime}
+\label{sec:amxfl3}
+AMX-FL 3.0 separates reusable coordination-control infrastructure from the RAR
+domain package. RAR remains the flagship reference implementation, but the core
+runtime does not depend on RAR, WebXR, or a learning-management system. The
+architecture organizes control, agent intelligence, contextual knowledge, and
+integration/execution as distinct planes. A centralized coordinator owns workflow
+lifecycles and delegates only through validated task contracts; agents receive
+scoped context and may propose state changes or actions but cannot directly mutate
+framework state or invoke undeclared capabilities.
+
+Execution is supervised by explicit run and task state machines. Typed,
+revisioned snapshots and an append-only event journal preserve execution history,
+support deterministic replay, and expose scope and policy provenance. Static,
+contextual, and adaptive policies remain bounded by the static permission ceiling;
+adaptive decisions are explainable from recorded inputs and policy versions.
+Versioned capability descriptors and handoff contracts allow sequential,
+parallel, review-verification, and conditional-escalation workflows without
+unrestricted agent-to-agent chatter.
+
+RAR is migrated as a domain extension: knowledge retrieval, assessment, policy
+gating, tutoring, validation, evaluation, equity, and outcome recording are
+independent capability contracts. A non-WebXR structured-event adapter uses the
+same environment-adapter suite. Deterministic mock-agent suites, fault injection,
+checkpoint replay, and P5 E0--E4 and ablation configurations test coordination
+validity, failure containment, and reproducibility. These software-engineering
+checks do not constitute evidence of human learning or live-model quality.
 
 \subsection{Pedagogical--Computational Mapping}
 \label{sec:mapping}
@@ -755,6 +788,10 @@ their empirical evaluation to future work.
 
 \subsection{Limitations}
 \begin{itemize}
+    \item AMX-FL 3.0 P5 evidence is currently offline and deterministic; it
+          validates coordination contracts, fault containment, replay, and
+          profiling but does not establish live-model quality or human learning
+          effects.
     \item The benchmark evaluation is turn-level and one-to-one; it does not yet
           establish group-level equity or learning effects, which require the
           controlled study of Section~\ref{sec:experiment}.
@@ -769,6 +806,9 @@ their empirical evaluation to future work.
 
 \subsection{Future Work}
 \begin{enumerate}
+    \item Complete P5 with reviewed live-provider S2 runs and independent
+          RAR/S3 application evaluation, while preserving the offline P5 release
+          as the reproducibility baseline.
     \item Scale the benchmark evaluation to the full MRBench set with human
           annotation, and extend it to group (multi-party) discussion data.
     \item Execute the controlled study ($N=120$) with institutional review
@@ -795,7 +835,11 @@ implementation, and a two-part in-silico evaluation: a unit test on the MRBench
 pedagogical taxonomy, where the reflect stage raised mean DAMR from 78\% to 96\%
 and eliminated premature answer-revealing (McNemar $p<0.001$) over a same-model
 baseline, and a group-equity stress-test showing the mechanism raises
-participation entropy. Group-level validation of learning and equity effects with
+participation entropy. AMX-FL 3.0 additionally contributes a policy-governed
+coordination runtime that makes RAR a domain extension rather than a core
+dependency, with contract validation, scoped state, replayable supervision,
+fault injection, and comparative P5 engineering benchmarks.
+Group-level validation of learning and equity effects with
 human participants, via the
 specified controlled study, is the essential next step. By framing pedagogical
 moderation in the vocabulary of agent architecture, we aim to let the

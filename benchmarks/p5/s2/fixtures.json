@@ -1,0 +1,19 @@
+[
+  {
+    "task_id": "s2-recorded-analysis-01",
+    "prompt": "Analyze the learner's misconception and provide one concise summary.",
+    "expected_summary": "learner misunderstands the first algebraic step",
+    "recorded_response": "{\"summary\":\"learner misunderstands the first algebraic step\"}",
+    "provenance": {
+      "provider": "recorded-fixture",
+      "model": "s2-offline-placeholder-v1",
+      "prompt_version": "s2.analysis.prompt.v1",
+      "recorded_at": "2026-12-25T00:00:00Z",
+      "temperature": 0.0,
+      "seed": 42,
+      "offline_fixture": true,
+      "live_run_performed": false,
+      "limitation": "Offline recorded-response fixture; does not establish live model quality."
+    }
+  }
+]

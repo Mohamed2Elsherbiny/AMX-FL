@@ -22,18 +22,26 @@ four planes, six invariants, RQ1–RQ4, E0–E4 definitions, and P0–P5 roadmap
 | [`06_P2_IMPLEMENTATION_STATUS.md`](06_P2_IMPLEMENTATION_STATUS.md) | What was implemented in P2 (State Manager, journal/checkpoints, execution port, supervisor, replay, fault suite), verification results, fault-to-test coverage, and deferred work. |
 | [`07_P3_IMPLEMENTATION_STATUS.md`](07_P3_IMPLEMENTATION_STATUS.md) | What was implemented in P3 (layered static/contextual/adaptive policies, deterministic decision records/explanations, uncertainty-aware hold/escalate, evidence provenance bridge, promotion/rollback, journal audit), verification results, and deferred work. |
 | [`08_P4_IMPLEMENTATION_STATUS.md`](08_P4_IMPLEMENTATION_STATUS.md) | What was implemented in P4 (RAR capability contracts/agents/workflow, versioned knowledge service, WebXR v3 adapter wrapper, second non-WebXR adapter, shared adapter contract suite, dependency boundaries), verification results, and deferred work. |
+| [`09_P5_IMPLEMENTATION_STATUS.md`](09_P5_IMPLEMENTATION_STATUS.md) | Offline P5 E0-E4 runners, A1-A9 ablation registry, deterministic result aggregation, CLI, and reproducible output layout. |
 | [`adr/`](adr/) | Accepted ADR-0001 through ADR-0010 recording the approved architecture, compatibility, validation, policy, context, harness, experiments, and baseline decisions. |
 
 ## Baseline verified before drafting
 
-- Existing test suite: `.venv/bin/python -m pytest -q` → **133 passed**.
+- P0 historical baseline: existing test suite reported **133 passed** before the P1–P4
+  implementation slices.
+- Live verification on 2026-12-25: `python -m pytest -q` → **264 passed**.
 - Frozen checksum manifests: `benchmarks/v1/SHA256SUMS`, `benchmarks/v2/SHA256SUMS`,
   `benchmarks/v3/SHA256SUMS`, and `legacy/SHA256SUMS` all verify unchanged.
-- External baseline archive
-  `/home/melsherbiny/projects/VRChat-main-baseline-2026-12-15.tar.gz`
-  verifies against its recorded SHA-256
-  `359ab6043e552aaf5d8bb43669d42ab400273c5f776658839d80cb280e69b4ad`.
-- The workspace is **not a git repository**.
+- The external baseline archive referenced during P0 was not present in the live
+  `/home/melsherbiny/projects/` environment on 2026-12-25, so it could not be reverified;
+  the four frozen checksum manifests and live tests are the currently reproducible anchors.
+- Live checkout reconciliation: this workspace is a git repository with baseline commit
+  `b2fa8feece617902f5e3ffd6a5942ce636bbaf27`; the P0 statements that it was not a git
+  repository describe the pre-existing P0 workspace snapshot, not the 2026-12-25 host.
+- Live focused lint: `ruff check src/amxfl/coordination src/amxfl/runtime src/amxfl/state tests/v3`
+  passes.
+- Live strict typing: `mypy --strict src/amxfl/runtime src/amxfl/state src/amxfl/coordination`
+  passes.
 
 No file under `src/`, `tests/`, `benchmarks/`, `legacy/`, `paper/`, or `release_drafts/`
 was changed for this package.
