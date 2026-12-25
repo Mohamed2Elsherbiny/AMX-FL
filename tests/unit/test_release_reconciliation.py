@@ -83,8 +83,6 @@ def test_readme_matches_v2_results_and_public_release_status() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert "Anonymized for review" not in readme
     assert "under review" not in readme
-    assert "AASTMT" in readme
-    assert "not affiliated" in readme
     assert "Mohamed Ibrahim Abdelaziz" in readme
     assert "Independent Researcher" in readme
     for stale in ("9.8%", "85.4%", "79.6%", "κ = 0.49"):

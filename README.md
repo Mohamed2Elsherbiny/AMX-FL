@@ -12,8 +12,7 @@ This repository contains the manuscript source, the frozen v1 evaluation
 evidence, legacy reference code, the deterministic versioned v2
 evaluation/statistics outputs, and the AMX-FL 2.0 framework (`src/amxfl/`).
 
-**Author:** Mohamed Ibrahim Abdelaziz (Independent Researcher, not affiliated
-with AASTMT) —
+**Author:** Mohamed Ibrahim Abdelaziz (Independent Researcher) —
 ORCID [0009-0008-9652-2159](https://orcid.org/0009-0008-9652-2159).
 Public citation metadata is in `CITATION.cff` and `codemeta.json`. No DOI or
 permanent repository URL is asserted yet; add both only when the public archive
