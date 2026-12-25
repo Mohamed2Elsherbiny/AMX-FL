@@ -1,0 +1,55 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "AMX-FL / RAR: Reproducibility package for Designing an Agentic Moderator for Immersive Flipped Learning",
+  "description": "Reproducibility package for the RAR (Retrieve-Augmented Reflection) moderator manuscript: manuscript source and PDF, frozen v1 evaluation evidence, deterministic versioned v2 evaluation/statistics pipeline, AMX-FL 2.0 policy-governed orchestration framework, learner-data governance services, transport-agnostic WebXR gateway adapter, legacy reference prototype, and provenance/tests.",
+  "version": "1.0.0",
+  "datePublished": "2026-12-15",
+  "license": [
+    "https://spdx.org/licenses/MIT.html",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "programmingLanguage": [
+    "Python",
+    "LaTeX",
+    "HTML",
+    "JavaScript"
+  ],
+  "runtimePlatform": "Python 3.11+",
+  "keywords": [
+    "agentic artificial intelligence",
+    "agent architecture",
+    "collaborative learning",
+    "flipped classroom",
+    "virtual reality",
+    "participation equity",
+    "retrieval-augmented generation",
+    "LLM-as-judge"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Mohamed Ibrahim",
+      "familyName": "Abdelaziz",
+      "email": "melsherbiny0924@gmail.com",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Independent Researcher"
+      },
+      "@id": "https://orcid.org/0009-0008-9652-2159"
+    }
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "Designing an Agentic Moderator for Immersive Flipped Learning: The Retrieve-Augmented Reflection (RAR) Architecture",
+    "author": [
+      {
+        "@type": "Person",
+        "givenName": "Mohamed Ibrahim",
+        "familyName": "Abdelaziz",
+        "@id": "https://orcid.org/0009-0008-9652-2159"
+      }
+    ],
+    "creativeWorkStatus": "manuscript (journal submission canceled; target venue TBD)"
+  }
+}

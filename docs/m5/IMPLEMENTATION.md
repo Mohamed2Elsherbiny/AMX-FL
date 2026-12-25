@@ -1,0 +1,100 @@
+# M5 Implementation Record — WebXR Gateway, Governance, and Release Reconciliation
+
+**Date:** 2026-12-15  
+**Scope:** Transport-agnostic WebXR gateway/adapter, fail-closed learner-data
+governance (auth, consent, retention, redaction, export/erasure, audit), optional
+framework integration, and public release metadata/documentation reconciliation.
+No external publication, DOI minting, or secret use was performed.
+
+---
+
+## 1. Learner-data governance (`src/amxfl/governance/`)
+
+| Module | Contents |
+|---|---|
+| `models.py` | Strict models: `Principal`, `ConsentRecord` (scopes, session scope, granted/expiry/revocation), `DataGovernancePolicy`, content-minimized `GovernanceAuditEvent`, and `GovernanceError` with stable reason codes. |
+| `auth.py` | `TokenAuthenticator` stores only SHA-256 digests, validates via constant-time comparison over all entries, returns defensive principal copies, and exposes no plaintext tokens in repr/serialization. |
+| `service.py` | `ConsentRegistry` (async-safe grant/register/revoke/get/validate/list) and `LearnerDataGovernor`: bearer authentication with audit, explicit consent validation (required consent default, scopes, expiry, revocation, learner/session binding), role/self authorization, recursive sensitive-metadata redaction with removal counts (never values), learner export/erasure, retention purge by `updated_at` cutoff, and audit-log access. |
+| `__init__.py` | Public governance exports. |
+
+Fail-closed behavior: missing/invalid credentials, missing/expired/revoked
+consent, wrong learner/session, missing scopes, unauthenticated access, and
+missing store capabilities raise `GovernanceError` or `ConfigurationError`.
+Audit events never store learner text, metadata values, tokens, or secrets.
+Default retention/consent TTL is 30 days and is configurable via policy.
+
+---
+
+## 2. Optional framework integration and store support
+
+- `AMXFL` and `AMXFLSession` accept an optional `governor` (`LearnerDataGovernor`).
+  When present, `AMXFLSession.process` authorizes every learner turn with
+  `principal` and `consent_id` and redacts request metadata before constructing
+  the turn; missing/invalid governance fails closed before orchestration.
+- When no governor is supplied, existing default behavior is unchanged.
+- `InMemorySessionStore` adds `list_sessions`, `delete_session`, and
+  `erase_learner` (removes learner state, learner-role turns, participant
+  entries, and group participation distribution entries) to support retention
+  purge and learner erasure. Existing store APIs are unchanged.
+- `src/amxfl/__init__.py` re-exports governance and WebXR gateway types.
+
+---
+
+## 3. WebXR gateway/adapter (`src/amxfl/integration/webxr.py`)
+
+- Transport-agnostic: no FastAPI/WebSocket/provider dependency. A host transport
+  passes a typed `WebXRMessage` or decoded mapping to
+  `WebXRGateway.handle(connection_id, message)` and sends the returned typed
+  `WebXROutbound` back to the client.
+- Typed message types: `join`, `chat`, `leave`, `ping`; outbound types: `joined`,
+  `response`, `left`, `pong`, `error`.
+- `join` requires a valid token and explicit active consent. New sessions require
+  a `learning_objective`; existing sessions reconnect idempotently (with
+  serialized join handling for concurrent joins) and preserve history/turn count.
+  Non-participants are rejected on existing sessions.
+- `chat` enforces connection/session/learner binding, non-empty text, and live
+  consent/deterministic authorization on every turn; metadata is redacted before
+  orchestration. Failures return content-minimized error envelopes and never echo
+  tokens, raw validation payloads, or learner text.
+- `leave`/`ping` manage connection cleanup; `purge_expired` and `erase_learner`
+  disconnect affected connections. Each connection is isolated, per-session
+  orchestration locks preserve turn isolation under concurrency, and token
+  fields are excluded from message repr.
+
+---
+
+## 4. Release reconciliation
+
+- `CITATION.cff`: public author identity (`Mohamed Ibrahim Abdelaziz`,
+  Independent Researcher, ORCID `0009-0008-9652-2159`, email), version `1.0.0`,
+  date `2026-12-15`, mixed-license note, no anonymous placeholder, no invented
+  DOI/repository URL, and preferred-citation without "under review".
+- `LICENSE`: public copyright holder, MIT for software, CC-BY-4.0 for paper,
+  documentation, generated data, results, and artifacts with legal-code pointer,
+  explicit MathDial upstream CC BY 4.0 attribution, MRBench taxonomy notice, and
+  Springer template redistribution caveat.
+- `DATA_PROVENANCE.md`: current paths, MathDial source/license/changes and
+  attribution, MRBench taxonomy attribution, Springer template notice, v1/v2
+  relationship, hosted-model non-determinism, synthetic simulation caveat, and
+  no-human-subjects statement.
+- `codemeta.json`: valid CodeMeta JSON with public identity, mixed licenses,
+  Python 3.11+ runtime, honest `creativeWorkStatus` (submission canceled; venue
+  TBD), and no placeholders or fabricated identifiers.
+- `README.md`: public identity/status, no stale README result numbers, v2
+  corrected results/tables with missing-label disclosure and sensitivity,
+  latency/equity transparency, M4/M5 architecture and usage examples, governance
+  guidance, provenance/licensing links, and notice that internal
+  audit/prompt/draft files are excluded from public archives.
+- Frozen `benchmarks/v1/`, `legacy/`, and `paper/` were not modified.
+
+---
+
+## 5. Verification
+
+- `python -m compileall -q src tests` passed.
+- Full real `pytest` suite via `.venv/bin/pytest -q`: **133 passed, 0 failed** (including v3 re-judge tests).
+- Added M5 tests: `tests/unit/test_governance.py`,
+  `tests/integration/test_webxr_m5.py`, and
+  `tests/unit/test_release_reconciliation.py`.
+- Frozen baseline manifests for `benchmarks/v1/` and `legacy/` pass unchanged;
+  `benchmarks/v2/SHA256SUMS` and `benchmarks/v3/SHA256SUMS` verify; baseline archive checksum remains valid. v3 re-judge disclosure is documented in `README.md`, `DATA_PROVENANCE.md`, `docs/m4/IMPLEMENTATION.md`, and `benchmarks/v3/rejudge/PROVENANCE.md`.

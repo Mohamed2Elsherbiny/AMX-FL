@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>RAIOS VR Chat — AI-Moderated Flipped Learning</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <div id="prework" style="position:fixed; left:20%; top:10%; width:60%; height:60%; background:#fff; padding:20px; z-index:10; border-radius:8px;">
+      <h2>Pre-session Materials (Flipped Classroom)</h2>
+      <p><strong>Topic:</strong> Cognitive Load Theory and VR Interface Design</p>
+      <p>Watch the preparatory video before joining the live discussion.</p>
+      <a href="https://example.com/prework-video" target="_blank">▶ Watch Pre-session Video</a>
+      <div style="margin-top:20px;">
+        <label><input type="checkbox" id="donebox"> I completed the prework</label>
+        <button id="enterBtn" disabled>Enter Session</button>
+      </div>
+    </div>
+
+    <a-scene>
+      <a-entity light="type: ambient; intensity: 0.6"></a-entity>
+      <a-entity light="type: directional; intensity: 0.8" position="0 4 2"></a-entity>
+      <a-entity camera look-controls wasd-controls position="0 1.6 2"></a-entity>
+      <a-cylinder position="0 0 -2" radius="1.5" height="0.06" color="#333"></a-cylinder>
+
+      <a-entity id="tutor" position="0 0 -2">
+        <a-entity gltf-model="url(https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Models@master/2.0/Fox/glTF/Fox.gltf)" scale="0.02 0.02 0.02" animation-mixer></a-entity>
+      </a-entity>
+
+      <a-entity position="-0.9 2 -1.6">
+        <a-text id="tutor-text" value="Tutor: (waiting)" width="2.5" color="#FFF"></a-text>
+      </a-entity>
+
+      <a-plane id="eval-panel" position="1.4 2 -1.6" width="1.5" height="1.2" color="#222" opacity="0.8" visible="true">
+        <a-text id="eval-text" value="Evaluation: waiting..." color="#FFD" width="2.8" position="-0.7 0.4 0"></a-text>
+      </a-plane>
+
+      <a-entity id="rar-panel" position="0 2.6 -2.4">
+        <a-text id="rar-text" value="RAR: awaiting intervention" width="4" color="#7FFFD4"></a-text>
+      </a-entity>
+    </a-scene>
+
+    <div style="position:fixed; left:10px; bottom:10px; background:#0008; padding:8px; border-radius:6px;">
+      <input id="name" placeholder="your name" />
+      <input id="msg" placeholder="message" style="width:300px;" />
+      <button id="join">Join</button>
+      <button id="send">Send</button>
+    </div>
+
+    <script>
+      let ws;
+      let joined = false;
+
+      const donebox = document.getElementById('donebox');
+      const enterBtn = document.getElementById('enterBtn');
+      donebox.onchange = e => enterBtn.disabled = !e.target.checked;
+      enterBtn.onclick = () => document.getElementById('prework').style.display = 'none';
+
+      document.getElementById('join').onclick = () => {
+        const name = document.getElementById('name').value || 'anon';
+        ws = new WebSocket(`ws://${location.host}/ws/${encodeURIComponent(name)}`);
+        ws.onopen = () => { joined = true; console.log('connected'); };
+        ws.onmessage = ev => {
+          const d = JSON.parse(ev.data);
+          if (d.type === 'avatar') {
+            document.getElementById('tutor-text').setAttribute('value', 'Tutor: ' + (d.text || ''));
+            document.getElementById('rar-text').setAttribute('value',
+              'RAR [Plan] ' + (d.reason || '') + '\n[RAR] ' + (d.next_task || ''));
+            const u = new SpeechSynthesisUtterance(d.text || '');
+            speechSynthesis.speak(u);
+          } else if (d.type === 'evaluation') {
+            const txt = `Engagement: ${d.engagement || '-'}\nReflection: ${d.reflection || '-'}\nApplication: ${d.application || '-'}\nScaffolding: ${d.scaffolding || '-'}\nCollaboration: ${d.collaboration || '-'}\nEquity: ${d.participation_equity || '-'}\n${d.summary || ''}`;
+            document.getElementById('eval-text').setAttribute('value', txt);
+          }
+        };
+      };
+
+      document.getElementById('send').onclick = () => {
+        if (!joined) return alert('Join first');
+        const text = document.getElementById('msg').value;
+        ws.send(JSON.stringify({type:'chat', text}));
+        document.getElementById('msg').value = '';
+      };
+    </script>
+  </body>
+</html>

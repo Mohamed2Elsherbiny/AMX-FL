@@ -1,0 +1,60 @@
+Copyright (c) 2026 Mohamed Ibrahim Abdelaziz (Independent Researcher).
+
+This repository contains multiple types of artifacts under mixed licensing.
+
+================================================================================
+1. SOFTWARE (src/, tests/, legacy Python code, and all *.py scripts) — MIT License
+================================================================================
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+2. PAPER, DOCUMENTATION, GENERATED DATA, RESULTS, and ARTIFACTS — CC-BY-4.0
+================================================================================
+
+Unless otherwise noted below, the following first-party materials are licensed
+under the Creative Commons Attribution 4.0 International License (CC-BY-4.0):
+paper/ manuscript source and derived PDF, documentation (README.md, DATA_PROVENANCE.md,
+docs/, CITATION.cff, codemeta.json), benchmark datasets and generated responses
+under benchmarks/ (excluding third-party upstream material noted in section 3),
+derived results and reports under benchmarks/ and legacy data/results/artifacts,
+and the synthetic equity stress-test code/data.
+
+You are free to share and adapt these materials for any purpose, provided you
+give appropriate credit, provide a link to the license, and indicate if changes
+were made. Full legal code:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+================================================================================
+3. THIRD-PARTY MATERIALS
+================================================================================
+
+- MathDial dataset (benchmarks/v1/datasets/mathdial_test.csv, and derivative
+  sample data in benchmarks/v1/datasets/mrbench_sample.json and the v2
+  normalized sample) originates from MathDial (Macina et al., 2023),
+  https://github.com/eth-nlped/mathdial, and remains subject to its upstream
+  Creative Commons Attribution 4.0 International (CC BY 4.0) license and
+  attribution terms. See DATA_PROVENANCE.md for the full attribution and
+  description of changes.
+- The MRBench evaluation taxonomy and DAMR metric are due to Maurya et al.
+  (2025), used for evaluation only; no MRBench source data are redistributed.
+- paper/svjour3.cls, paper/spbasic.bst, and paper/svglov3.clo are Springer
+  journal-template files distributed for manuscript preparation. They remain
+  subject to Springer's terms and are not relicensed under MIT or CC-BY-4.0.
+  Confirm redistribution terms with the publisher before public archival.

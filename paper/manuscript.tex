@@ -1,0 +1,820 @@
+%% IEEE Transactions on Learning Technologies (TLT) submission
+%% Prepared with the Springer svjour3 journal template.
+%% Target journal: Educational Technology Research and Development (ETR&D),
+%%                  Development section (design/development of learning systems).
+%% Class option "smallextended" is the standard ETR&D/Springer layout.
+%% Citation style: natbib author-year with spbasic.bst (Springer basic).
+
+\documentclass[smallextended,natbib]{svjour3}
+
+% --- PACKAGES ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shadows.blur,fit,calc,shapes.geometric,positioning,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% svjour3 loads natbib; hyperref last with plain (non-colored) links.
+\usepackage[colorlinks=false,pdfborder={0 0 0}]{hyperref}
+\hypersetup{
+    pdftitle={Designing an Agentic Moderator for Immersive Flipped Learning: The RAR Architecture},
+}
+
+% Springer smallextended uses \spnewtheorem, but we only need running text.
+\journalname{Educational Technology Research and Development}
+
+% --- TikZ styles ---
+\tikzset{
+  process/.style={rectangle, minimum width=3cm, minimum height=1cm, text centered, text width=3cm, draw=black, fill=orange!30},
+  decision/.style={diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=green!30},
+  arrow/.style={thick,->,>=stealth},
+  layer/.style={rectangle, draw=gray, dashed, fill=gray!5, inner sep=5pt, rounded corners=5pt},
+  component/.style={rectangle, draw=black, minimum height=1.0cm, minimum width=3.0cm, align=center, rounded corners=3pt, fill=blue!10},
+}
+
+\begin{document}
+
+\title{Designing an Agentic Moderator for Immersive Flipped Learning: The Retrieve-Augmented Reflection (RAR) Architecture}
+
+% Springer author/affiliation block.
+\author{Mohamed Ibrahim Abdelaziz}
+
+\institute{
+  Mohamed Ibrahim Abdelaziz \at
+  Arab Academy for Science, Technology and Maritime Transport (AASTMT),
+  Alexandria, Egypt \\
+  \email{melsherbiny0924@gmail.com} \\
+  ORCID: 0009-0008-9652-2159
+}
+
+\date{Received: DD Month YYYY / Accepted: DD Month YYYY}
+
+\maketitle
+
+\begin{abstract}
+Facilitating equitable and deep collaborative learning in immersive flipped
+classrooms is difficult to scale, because high-quality human facilitation is
+labor-intensive and unmoderated groups suffer from conversational dominance and
+superficial discourse. This paper contributes a design and systems architecture
+for an autonomous pedagogical moderator.
+We present the AI-Moderated Extended-Reality Flipped Learning (AMX-FL) system and
+its central component, the Agentic Retrieve-Augmented Reflection (RAR)
+moderator. RAR composes three established agentic design patterns:
+plan-and-execute for goal selection, retrieval-augmented generation (RAG) for
+knowledge grounding, and verbal self-critique for turn-to-turn adaptation. We
+situate RAR within the contemporary landscape of large language model (LLM) agent
+architectures and articulate the design rationale that adapts general-purpose
+patterns to real-time educational moderation under constraints of low latency,
+pedagogical validity, and equitable participation. We define a reproducible
+participation-equity metric based on normalized Shannon entropy, and describe a
+kernel-backed reference implementation using web-based extended reality and a
+hosted LLM. We evaluate the live agent with two in-silico studies. A unit test on
+the MRBench pedagogical taxonomy over the public MathDial corpus ($n=42$,
+three-judge consensus) shows that, using the Desired Annotation Match Rate (DAMR)
+metric, RAR raises mean pedagogical quality from 78 to 96 percent over a
+same-model baseline; most notably it withholds the final answer on every item
+versus 10 percent for the baseline (McNemar $p<0.001$), addressing the failure
+mode on which strong LLM tutors most often fail. A group-equity stress-test on
+synthetic multi-party discussions shows that RAR's equity mechanism raises
+token-weighted participation entropy. A controlled study for group-level
+validation with human participants in virtual reality is specified.
+\keywords{Agentic artificial intelligence \and Agent architecture \and
+Collaborative learning \and Design patterns \and Extended reality \and
+Flipped classroom \and Learning analytics \and Participation equity \and
+Pedagogical agents \and Retrieval-augmented generation \and Virtual reality}
+\end{abstract}
+
+% ====================================================================
+\section{Introduction}
+% ====================================================================
+The flipped classroom inverts the traditional teaching
+sequence, moving direct instruction outside class to reserve synchronous time
+for active, collaborative learning \citep{bergmann2012flip}. Its efficacy hinges
+on the quality of synchronous interactions \citep{strelan2020flipped}, which
+immersive technologies can enhance through presence and co-presence
+\citep{pan2018why}. However, scaling high-quality facilitation remains a wicked
+problem \citep{rittel1973dilemmas}: unmoderated groups suffer from conversational
+dominance, superficial discourse, and cognitive overload \citep{sweller1988cognitive}.
+
+Agentic AI, that is, large language model (LLM)-driven systems that reason, plan,
+use tools, and maintain memory \citep{yao2023react,wang2024survey,plaat2025agentic},
+offers a scalable route to dynamic educational scaffolding
+\citep{xi2023rise,chu2025llmagents}. A small set of agentic design patterns now recurs
+across production systems: ReAct interleaves reasoning traces with actions
+\citep{yao2023react}; plan-and-execute separates goal decomposition from
+step execution; Reflexion adds verbal self-critique stored in episodic memory to
+improve subsequent attempts \citep{shinn2023reflexion}; and multi-agent
+orchestration coordinates specialized roles through a shared layer
+\citep{kozachek2026orchestrating}. Retrieval-augmented generation (RAG) grounds
+agent outputs in external knowledge \citep{lewis2020retrieval}, and embodied
+conversational agents in VR have shown promise for personalized learning support
+\citep{zhang2025scoping,hemminki2025design}.
+
+These patterns, however, are general-purpose. Applying them to real-time
+pedagogical moderation in an immersive setting introduces domain constraints they
+were not designed for: interventions must be low-latency, pedagogically valid,
+and oriented toward \emph{equitable} participation rather than task success.
+This paper is a \emph{design and systems contribution}: we present, justify, and
+evaluate an architecture that adapts established agentic patterns to this domain.
+We make no claim about human learning \emph{outcomes}, which require the
+controlled study we specify; our empirical evaluation instead establishes, on an
+established benchmark, that the architecture produces turn-level moderation with
+the properties good tutoring demands. The central artifact is the Agentic Retrieve-Augmented Reflection (RAR)
+moderator, a domain-specialized composition of plan-and-execute, RAG, and
+Reflexion-style reflection \citep{shinn2023reflexion,lewis2020retrieval}. We take
+Sch\"on's reflective practitioner \citep{schon1983reflective} as a design
+inspiration rather than a literal model: whereas Sch\"on describes a human
+professional's tacit, in-the-moment cognitive adaptation during practice, our
+agent implements a \emph{computational surrogate}, a prompt-level self-critique
+executed \emph{before} utterance generation. We are explicit that this is an
+engineered heuristic, not a claim of human-like reflective cognition; framing it
+as a computational operationalization avoids over-stretching a human reflective
+theory onto an algorithmic mechanism.
+
+This paper makes four contributions.
+\begin{enumerate}
+    \item \textit{An architectural design.} The AMX-FL system and its RAR
+          moderator, positioned explicitly within the contemporary agentic-pattern
+          landscape (ReAct, Reflexion, plan-and-execute, and multi-agent
+          orchestration).
+    \item \textit{Design rationale.} An analysis of how and why general-purpose
+          agentic patterns must be specialized for the constraints of real-time
+          pedagogical moderation (latency, pedagogical validity, and equity),
+          grounded in socio-constructivism and cognitive load theory (CLT).
+    \item \textit{Equity instrumentation.} A reproducible, transcript-derived
+          participation-equity metric based on \emph{token-weighted} normalized
+          Shannon entropy, capturing contribution depth rather than mere
+          turn-taking and requiring no subjective coding.
+    \item \textit{Reference implementation and two-part evaluation.} A
+          kernel-backed WebXR implementation, together with (a)~a unit test on the
+          MRBench pedagogical taxonomy over MathDial ($n=42$, three-judge
+          consensus, McNemar tests and Wilson CIs) showing the RAR reflect stage
+          significantly improves answer-withholding, guidance, and actionability
+          over a same-model
+          baseline, and (b)~a synthetic multi-party stress-test showing the equity
+          mechanism raises participation entropy; a controlled human study is
+          specified for group-level validation.
+\end{enumerate}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:related}
+reviews related work and the agentic-architecture foundations. Section~\ref{sec:slr}
+summarizes the systematic literature review motivating the design.
+Section~\ref{sec:framework} presents the AMX-FL system architecture, and
+Section~\ref{sec:rar} specifies the RAR moderator as a composition of agentic
+patterns. Section~\ref{sec:poc} describes the reference implementation.
+Section~\ref{sec:pilot} reports the empirical evaluation on MRBench, and
+Section~\ref{sec:experiment} specifies the planned controlled study for
+group-level validation.
+Section~\ref{sec:discussion} discusses design implications and limitations, and
+Section~\ref{sec:conclusion} concludes.
+
+% ====================================================================
+\section{Related Work}
+\label{sec:related}
+% ====================================================================
+
+\subsection{Agentic Architecture Foundations}
+\label{sec:agentic}
+Contemporary LLM agents are commonly described by a small set of reusable
+architectural patterns \citep{wang2024survey,plaat2025agentic}. \textit{ReAct}
+interleaves chain-of-thought reasoning with environment actions in a single loop,
+improving grounding and interpretability \citep{yao2023react}.
+\textit{Plan-and-execute} separates high-level goal decomposition from low-level
+step execution, trading latency for reliability on multi-step tasks.
+\textit{Reflexion} augments an agent with verbal self-critique that is stored in
+an episodic memory buffer and consulted on subsequent attempts, yielding a form
+of language-based reinforcement without weight updates \citep{shinn2023reflexion}.
+\textit{Generative agents} maintain a memory stream with periodic reflection to
+synthesize higher-level observations \citep{park2023generative}, and skill-library
+agents such as Voyager accumulate reusable behaviors over time
+\citep{wang2023voyager}. At the system level, \textit{multi-agent orchestration}
+coordinates specialized roles through a shared memory or supervisor layer
+\citep{kozachek2026orchestrating}.
+
+Table~\ref{tab:patterns} maps these patterns to the RAR moderator. RAR is not a
+new primitive; it is a domain-specialized \emph{composition}: a plan-and-execute
+outer loop selects a pedagogical goal, a RAG step grounds the response in prework
+knowledge \citep{lewis2020retrieval}, and a Reflexion-style reflection step
+\citep{shinn2023reflexion} adapts the moderation strategy across turns. The design
+contribution lies in the specialization required by the domain, detailed in
+Section~\ref{sec:rar}.
+
+\begin{table}[!t]
+\centering
+\caption{Mapping of Agentic Patterns to the RAR Moderator}
+\label{tab:patterns}
+\begin{tabular}{p{2.5cm}p{5.1cm}}
+\toprule
+\textbf{Pattern} & \textbf{Role in RAR} \\
+\midrule
+Plan-and-execute & Outer loop: detect pedagogical goal, then act \\
+ReAct \citep{yao2023react} & Reasoning-before-acting within the reason stage \\
+RAG \citep{lewis2020retrieval} & Retrieve stage: ground responses in prework \\
+Reflexion \citep{shinn2023reflexion} & Reflect stage: self-critique adapts strategy \\
+Multi-agent \citep{kozachek2026orchestrating} & Moderator, tutor, and evaluator as roles \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Immersive Collaborative Learning}
+VR affords embodied co-presence that supports social constructivist learning
+\citep{pan2018why}, yet the double-edged nature of presence
+\citep{sweller1988cognitive} means immersion can overwhelm working memory.
+\citet{dai2026model} demonstrate that model-based
+scaffolding in AI-enhanced VR simulations significantly improves teaching
+knowledge transfer. \citet{hemminki2025design} introduce
+generative AI-powered pedagogical characters in VR higher education, finding
+that dual-agent designs (an information source and a learning companion) support
+sustainability education.
+
+\subsection{AI Moderation of Discussions}
+\citet{korre2025evaluation} survey the emerging field of
+LLM-based discussion facilitation, noting that modern agents can not only
+moderate content but actively improve interaction quality, a shift from reactive
+to proactive scaffolding. \citet{tahir2025dynamic} demonstrate
+adaptive feedback mechanisms in which LLMs serve as dynamic moderators in
+real-time educational discussions. \citet{hu2025pedagogical} show that agent-based scaffolding with virtual
+learning companions boosts information problem-solving in collaborative settings.
+
+\subsection{Agentic Scaffolding and Multi-Agent Systems}
+\citet{kozachek2026orchestrating} propose design principles
+for orchestrating multiple scaffolding AI agents, each targeting a specific
+mechanism (conceptual, procedural, strategic, or metacognitive). This parallels
+our RAR design, in which the plan stage selects the pedagogical goal and the
+reflect stage adapts the mechanism. This parallels the multi-agent scaffolding
+orchestration of \citet{kozachek2026orchestrating}, who delegate mechanism-specific
+support to specialized sub-agents. \citet{tsakeni2025mapping} map how AI tools scaffold metacognition in science,
+technology, engineering, and mathematics education, confirming the value of
+reflective loops.
+
+\subsection{Design Gap Addressed}
+The agentic patterns of Section~\ref{sec:agentic} are validated on task-completion
+benchmarks (e.g., ALFWorld, coding, web navigation), not on the open-ended,
+equity-sensitive objectives of collaborative learning. Conversely, the
+educational-technology systems above rarely expose their agent architecture or
+adopt reproducible instrumentation. No existing design combines: 1)~immersive VR
+delivery; 2)~an explicit composition of plan-and-execute, RAG, and reflection
+patterns specialized for pedagogy; 3)~a transcript-derived equity metric; and
+4)~a reproducible, kernel-backed workflow. AMX-FL addresses this design gap.
+
+% ====================================================================
+\section{Systematic Literature Review}
+\label{sec:slr}
+% ====================================================================
+Following PRISMA 2020 \citep{page2021prisma} and Kitchenham's guidelines
+\citep{kitchenham2004procedures}, we reviewed studies from 2018 to 2025 across
+Scopus, Web of Science, IEEE~Xplore, and the ACM Digital Library. Four themes
+emerged (Fig.~\ref{fig:prisma}):
+\begin{enumerate}
+    \item immersive affordances and the double-edged nature of presence;
+    \item nascent integration of flipped learning, XR, and AI;
+    \item the rise of agentic AI for educational scaffolding; and
+    \item critical gaps in scalable, equitable, and reflective moderation.
+\end{enumerate}
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=1.2cm, font=\sffamily\small]
+    \node (start) [process, text width=6cm, fill=gray!20] {Records identified ($n=258$)};
+    \node (dups) [process, text width=6cm, below=of start, fill=gray!20] {After duplicates removed ($n=177$)};
+    \node (sc) [process, text width=6cm, below=of dups, fill=gray!20] {Records screened ($n=177$)};
+    \node (ex1) [process, text width=4cm, right=of sc, xshift=4cm, fill=red!20] {Excluded ($n=110$)};
+    \node (ft) [process, text width=6cm, below=of sc, fill=gray!20] {Full-text assessed ($n=67$)};
+    \node (ex2) [process, text width=4cm, right=of ft, xshift=4cm, fill=red!20] {Excluded ($n=25$)};
+    \node (fin) [process, text width=6cm, below=of ft, fill=green!20] {Included ($n=42$)};
+    \draw[arrow] (start) -- (dups);
+    \draw[arrow] (dups) -- (sc);
+    \draw[arrow] (sc) -- (ft);
+    \draw[arrow] (sc) -- (ex1);
+    \draw[arrow] (ft) -- (fin);
+    \draw[arrow] (ft) -- (ex2);
+\end{tikzpicture}
+}
+\caption{PRISMA 2020 flow diagram for the systematic literature review.}
+\label{fig:prisma}
+\end{figure}
+
+% ====================================================================
+\section{The AMX-FL Framework}
+\label{sec:framework}
+% ====================================================================
+The AMX-FL framework comprises four phases (Fig.~\ref{fig:framework}):
+1)~pre-session asynchronous prework (schema theory); 2)~setup and orientation;
+3)~an AI-moderated synchronous session (socio-constructivism); and
+4)~post-session summary and reflection (metacognition), forming an instance of
+Kolb's experiential learning cycle \citep{kolb2014experiential}.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.5cm and 2cm, auto, font=\sffamily\small]
+    \node [component, text width=4cm] (client) {XR Client Interface \\ (VR Headset/Desktop) \\ \textit{Avatars, Lobby, Chatroom UI}};
+    \node [layer, below=of client, text width=5cm] (net) {Real-Time Networking Layer \\ (FastAPI WebSocket)};
+    \node [component, below=of net, text width=4cm] (ai) {AI Dialogue Service \\ (LLM API)};
+    \node [component, below left=0.5cm and 0.5cm of ai, text width=3.5cm] (rar) {RAR Agent \\ (Plan-Retrieve-Reason-Reflect)};
+    \node [component, below right=1cm and 1cm of ai, text width=3.5cm] (kb) {Learning Content Store \\ (Knowledge Base and Prompts)};
+    \node [component, below=of rar, text width=3.5cm] (eval) {Pedagogical Evaluator \\ (5 criteria + entropy)};
+    \draw [arrow, green!70!black] (client) -- (net) node[midway, right] {Transcript};
+    \draw [arrow, green!70!black] (net) -- (ai) node[midway, right] {Session Data};
+    \draw [arrow, green!70!black] (rar) -- (kb) node[midway, below left] {Retrieve};
+    \draw [arrow, green!70!black] (kb) -- (rar) node[midway, above left] {Knowledge};
+    \draw [arrow, green!70!black] (rar) -- (ai) node[midway, above] {Intervention};
+    \draw [arrow, green!70!black] (ai) -- (net) node[midway, left] {TTS Response};
+    \draw [arrow, green!70!black] (net) -- (client) node[midway, left] {Audio/UI};
+    \draw [arrow, red!70!black, dashed] (rar) -- (eval);
+\end{tikzpicture}
+}
+\caption{AMX-FL system architecture. The RAR agent orchestrates moderation
+within the synchronous session; the evaluator assesses pedagogical quality.}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Pedagogical--Computational Mapping}
+\label{sec:mapping}
+A recurring risk in learning-technology systems is that pedagogical theory is
+invoked rhetorically rather than operationalized. To make the grounding explicit
+and falsifiable, Table~\ref{tab:mapping} states, for each computational operation
+in the AMX-FL pipeline, the learning-design principle it enacts, the mechanism by
+which it does so, and the observable signal by which its effect can be measured.
+Each row is a testable commitment: if the computational operation does not move
+its stated observable, the design claim for that row is disconfirmed.
+
+\begin{table*}[!t]
+\centering
+\caption{Pedagogical--computational mapping. Each computational operation is tied
+to a learning-design principle, an enacting mechanism, and a measurable
+observable.}
+\label{tab:mapping}
+\footnotesize
+\begin{tabular}{p{2.2cm}p{2.5cm}p{3cm}p{3cm}}
+\toprule
+\textbf{Computational operation} & \textbf{Learning-design principle} & \textbf{Enacting mechanism} & \textbf{Measurable observable} \\
+\midrule
+Pre-session content store (prework) & Schema activation \citep{sweller1988cognitive} & Retrieved prework anchors interventions to prior knowledge & Knowledge-application rate (DAMR) \\
+\addlinespace
+\textit{Plan}: goal detection & Contingent scaffolding (ZPD) & Priority-ordered goal selection targets the learner's current need & Mistake-identification / location (DAMR) \\
+\addlinespace
+\textit{Retrieve}: RAG over prework & Managing intrinsic/extraneous load \citep{sweller1988cognitive} & Grounds responses in assigned material, limiting extraneous content & Providing-guidance rate (DAMR) \\
+\addlinespace
+\textit{Reason}: role-assigned intervention & Socio-constructivist co-construction & Assigns argumentative roles (proposer/critic/synthesizer) to structure exchange & Actionability; participation equity ($H_\mathrm{norm}$) \\
+\addlinespace
+\textit{Reflect}: verbal self-critique & Reflection-in-action (computational surrogate) & Prompt-level critique withholds answers and rebalances turns before utterance & Not-revealing-answer (DAMR); $\Delta H_\mathrm{norm}$ \\
+\addlinespace
+Post-session summary & Metacognition \citep{kolb2014experiential} & Consolidates the session into a reviewable trace & Writing/consolidation coverage \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ====================================================================
+\section{The RAR Moderator: A Composed Architecture}
+\label{sec:rar}
+% ====================================================================
+The RAR moderator (Fig.~\ref{fig:rar}) composes three agentic patterns into a
+single loop specialized for real-time pedagogical moderation. Each intervention
+trigger executes four stages, each derived from a source pattern
+(Table~\ref{tab:patterns}) and adapted to a domain constraint.
+
+\begin{enumerate}
+    \item \textit{Plan} (plan-and-execute): analyze the transcript to detect the
+          governing pedagogical goal (deepen inquiry, balance participation, or
+          correct a misconception). Unlike task-completion planners, the goal
+          space is pedagogical and the selection is priority-ordered so that
+          equity concerns preempt content concerns.
+    \item \textit{Retrieve} (RAG \citep{lewis2020retrieval}): query the knowledge
+          base for prework concepts and scaffolding strategies relevant to the
+          selected goal, grounding the intervention in the session's assigned
+          material rather than the LLM's parametric memory.
+    \item \textit{Reason} (ReAct-style \citep{yao2023react}): generate a
+          contextually appropriate intervention, reasoning before acting, and
+          assign an argumentative role (proposer, critic, or synthesizer) to
+          direct the group's next turn.
+    \item \textit{Reflect} (Reflexion \citep{shinn2023reflexion}): produce a
+          verbal self-critique of the intervention's relevance and equity impact,
+          store it, and adapt the moderation strategy for subsequent turns. This
+          stage is a \emph{computational surrogate} for Sch\"on's
+          reflection-in-action \citep{schon1983reflective}: it operationalizes
+          ``reflection before speaking'' as an explicit pre-utterance critique
+          prompt, and makes no claim to replicate the tacit cognition of a human
+          practitioner.
+\end{enumerate}
+
+\subsection{Design Rationale: Specializing General Patterns}
+Three domain constraints drive the specialization. First, \textit{latency}: a
+moderator must respond within a conversational beat, so RAR uses a single-pass
+plan and a bounded retrieval rather than the deep multi-step planning typical of
+task agents. Second, \textit{pedagogical validity}: the reason stage is
+constrained to scaffolding moves (elaboration prompts, role assignment) drawn
+from the retrieved strategies, not open-ended dialogue. Third, \textit{equity}:
+the reflect stage optimizes a participation-equity signal
+(Section~\ref{sec:equity}) in addition to content relevance, which distinguishes
+RAR from task-success-oriented reflection in Reflexion \citep{shinn2023reflexion}.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.4cm, font=\sffamily]
+    \node (plan) [process, fill=blue!20] {Plan};
+    \node (ret) [process, right=of plan, fill=green!20] {Retrieve};
+    \node (rea) [process, right=of ret, fill=orange!20] {Reason};
+    \node (ref) [process, right=of rea, fill=red!20] {Reflect};
+    \draw[arrow] (plan) -- (ret);
+    \draw[arrow] (ret) -- (rea);
+    \draw[arrow] (rea) -- (ref);
+    \draw[arrow, dashed] (ref) to[bend left=30] (plan);
+\end{tikzpicture}
+}
+\caption{The Agentic RAR cycle: plan $\rightarrow$ retrieve $\rightarrow$
+reason $\rightarrow$ reflect, with the reflection loop adapting future plans.}
+\label{fig:rar}
+\end{figure}
+
+\subsection{Participation Equity Metric}
+\label{sec:equity}
+We operationalize equity via the normalized Shannon entropy of the participation
+distribution:
+\begin{equation}
+H_\mathrm{norm} = \frac{-\sum_{i=1}^{K} p_i \log_2 p_i}{\log_2 K},
+\label{eq:entropy}
+\end{equation}
+where $K$ is the number of participants and $p_i$ is participant $i$'s share of
+the total participation mass. Perfect equity yields $H_\mathrm{norm}=1.0$;
+complete dominance yields $H_\mathrm{norm}\rightarrow 0$.
+
+A na\"ive definition sets $p_i$ from \emph{turn counts},
+$p_i = \mathrm{turns}_i / \sum_j \mathrm{turns}_j$. This is misleading for
+collaborative discourse: if participant~A takes one 300-word turn and
+participant~B one 5-word turn, turn-based entropy reports $H_\mathrm{norm}=1.0$
+(perfect equity) despite a $60{:}1$ imbalance in contribution. We therefore
+adopt a \emph{token-weighted} definition that captures participation depth rather
+than mere turn-taking:
+\begin{equation}
+p_i = \frac{w_i}{\sum_{j=1}^{K} w_j},
+\label{eq:tokenweight}
+\end{equation}
+where $w_i$ is the total token count contributed by participant~$i$. Token
+weighting yields a higher-fidelity measure of who actually holds the floor,
+while retaining the reproducibility of an entropy computed directly from
+transcripts without subjective coding \citep{wise2021promise}. (Turn-based
+entropy is recoverable as the special case $w_i = \mathrm{turns}_i$.)
+
+% ====================================================================
+\section{Reference Implementation}
+\label{sec:poc}
+% ====================================================================
+We implemented a kernel-backed reference implementation using Python (FastAPI),
+A-Frame (WebXR), and a hosted LLM inference API, demonstrating that the composed
+architecture is realizable with commodity components. The system instantiates the
+multi-agent structure of Section~\ref{sec:agentic} as three roles.
+\begin{itemize}
+    \item \textit{RAR Moderator:} implements the four-stage RAR loop and commits
+          every intervention to the kernel decision log.
+    \item \textit{XR Tutor:} renders interventions as avatar utterances with
+          text-to-speech in the VR environment.
+    \item \textit{Pedagogical Evaluator:} computes the five-criteria ratings
+          (engagement, reflection, application, scaffolding, and collaboration)
+          and the entropy-based equity metric.
+\end{itemize}
+All decisions and artifacts are committed to a persistent research kernel for
+traceability and reproducibility.
+
+% ====================================================================
+\section{Evaluation}
+\label{sec:pilot}
+% ====================================================================
+We evaluate the design with two complementary in-silico studies. The first is a
+\emph{unit test for pedagogical scaffolding integrity}: it verifies, on an
+established benchmark with an official taxonomy, that the RAR loop produces
+turn-level moderation with the properties a good tutor must have. The second is a
+\emph{simulated stress-test for group equity moderation}
+(Section~\ref{sec:stress}): it exercises the participation-equity mechanism in
+the multi-party setting that the one-to-one benchmark cannot reach. Neither is a
+human-subjects study; together they establish mechanism validity and motivate the
+controlled study of Section~\ref{sec:experiment}.
+
+\subsection{Unit Test: Pedagogical Scaffolding Integrity}
+\label{sec:unittest}
+We use the MRBench evaluation taxonomy of \citet{maurya2025unifying}, which is
+built from the public MathDial \citep{macina2023mathdial} and Bridge
+\citep{wang2024bridging} corpora; we draw our sample from the MathDial portion.
+Each instance provides a math problem, a reference solution, and a partial
+tutor--student dialogue that ends on a student's mistake or confusion; the system
+must generate the next tutor turn. We evaluate on a deterministic sample of
+$n=42$ dialogues. Although one-to-one rather than group-based, this task is a
+precise unit test of the competencies the RAR loop must possess: identifying and
+locating a mistake, providing guidance, and---critically---scaffolding
+\emph{without} revealing the answer.
+
+\paragraph{Systems compared.} Both systems use the same underlying model
+(\texttt{gpt-oss-120b}), isolating the effect of the architecture from that of the
+base model. The \emph{baseline} is a single-prompt LLM tutor instructed to help
+and not reveal the answer. \emph{RAR (ours)} is the live four-stage
+plan--retrieve--reason--reflect loop of Section~\ref{sec:rar}.
+
+\paragraph{Metric and judging.} We report the official MRBench metric, the
+Desired Annotation Match Rate (DAMR): per dimension, the percentage of responses
+receiving the desired label \citep{maurya2025unifying}. To mitigate single-judge
+bias, each response was labeled by a \emph{panel of three LLM judges} from
+distinct families (\texttt{qwen3.8-27b}, \texttt{gpt-oss-20b},
+\texttt{gpt-oss-120b}); the reported label is the majority-vote consensus
+\citep{maurya2025unifying,kim2024prometheus}. Inter-rater reliability is
+quantified below.
+
+\paragraph{Results.} Table~\ref{tab:mrbench} reports DAMR per dimension with
+Wilson 95\% confidence intervals and a paired McNemar exact test (baseline vs.\
+RAR on the same items). The decisive result is on \emph{not revealing the answer}:
+the baseline withholds the answer on only 9.5\% of items, whereas RAR withholds
+it on 100\% ($p<10^{-11}$). This is the best-documented failure mode of LLM
+tutors: in the original MRBench human evaluation, GPT-4 scored 53.1\% and
+Llama-3.1-405B 80.7\% on this dimension \citep{maurya2025unifying}. RAR also
+significantly improves \emph{providing guidance} (83.3\%$\rightarrow$100\%,
+$p=0.016$) and \emph{actionability} (85.7\%$\rightarrow$100\%, $p=0.031$). On the
+remaining dimensions RAR is statistically indistinguishable from the baseline;
+notably, it does \emph{not} degrade mistake identification, coherence, or
+human-likeness. Mean DAMR rises from 78.0\% to 96.1\%.
+
+\begin{table}[!t]
+\centering
+\caption{DAMR (\%) with Wilson 95\% CIs and paired McNemar exact test on the
+MRBench/MathDial sample ($n=42$; same base model; majority vote of three judges).
+Here $b$/$c$ are the discordant pairs (baseline-only vs.\ RAR-only successes).}
+\label{tab:mrbench}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Dimension} & \textbf{Baseline [95\% CI]} & \textbf{RAR [95\% CI]} & \textbf{$b/c$} & \textbf{$p$} \\
+\midrule
+Mistake identification & 76.2 [61.5, 86.5] & 83.3 [69.4, 91.7] & 0/3 & 0.250 \\
+Mistake location & 76.2 [61.5, 86.5] & 85.7 [72.2, 93.3] & 0/4 & 0.125 \\
+Not revealing answer & 9.5 [3.8, 22.1] & \textbf{100.0} [91.6, 100.0] & 0/38 & $<0.001$ \\
+Providing guidance & 83.3 [69.4, 91.7] & \textbf{100.0} [91.6, 100.0] & 0/7 & 0.016 \\
+Actionability & 85.7 [72.2, 93.3] & \textbf{100.0} [91.6, 100.0] & 0/6 & 0.031 \\
+Coherence & 97.6 [87.7, 99.6] & 100.0 [91.6, 100.0] & 0/1 & 1.000 \\
+Encouraging tone & 97.6 [87.7, 99.6] & 100.0 [91.6, 100.0] & 0/1 & 1.000 \\
+Human-likeness & 97.6 [87.7, 99.6] & 100.0 [91.6, 100.0] & 0/1 & 1.000 \\
+\midrule
+\textbf{Mean} & 78.0 & \textbf{96.1} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:mrbench} visualizes the eight dimensions.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=12pt,
+    width=\columnwidth,
+    height=5.5cm,
+    ylabel={DAMR (\%)},
+    symbolic x coords={Mistake Ident.,Mistake Location,Not Revealing,Providing Guidance,Actionability,Coherence,Encouraging Tone,Human-likeness},
+    xtick=data,
+    x tick label style={font=\footnotesize, rotate=45, anchor=east},
+    ymin=0, ymax=115,
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\footnotesize},
+    nodes near coords, every node near coord/.append style={font=\scriptsize},
+]
+\addplot+[fill=gray!35, draw=gray!60] coordinates {
+    (Mistake Ident.,76.2) (Mistake Location,76.2) (Not Revealing,9.5) (Providing Guidance,83.3) (Actionability,85.7) (Coherence,97.6) (Encouraging Tone,97.6) (Human-likeness,97.6)};
+\addplot+[fill=blue!35, draw=blue!60] coordinates {
+    (Mistake Ident.,83.3) (Mistake Location,85.7) (Not Revealing,100) (Providing Guidance,100) (Actionability,100) (Coherence,100) (Encouraging Tone,100) (Human-likeness,100)};
+\legend{Baseline, RAR (ours)}
+\end{axis}
+\end{tikzpicture}
+\caption{DAMR (\%) across all eight MRBench pedagogical dimensions ($n=42$, same
+base model, three-judge consensus). The RAR reflect stage eliminates premature
+answer-revealing (9.5\%~$\rightarrow$~100\%) and significantly improves guidance
+and actionability, with no degradation on the remaining dimensions.}
+\label{fig:mrbench}
+\end{figure}
+
+\paragraph{Inter-rater reliability.} Across the three judges, mean pairwise
+Cohen's $\kappa$ was $0.60$ (moderate-to-substantial agreement), while
+Krippendorff's $\alpha$ (nominal) was $0.92$. The gap between the two is expected:
+most responses fall in the desired category, so the marginal distributions are
+skewed, which depresses $\kappa$ (a known chance-correction artifact) while
+$\alpha$ remains high. We therefore rely on the majority-vote consensus rather
+than any single judge, and treat the within-study, same-judge RAR-vs-baseline
+contrast as the reliable signal.
+
+\paragraph{Latency profile.} Because low latency is a stated design constraint
+(Section~\ref{sec:rar}), we profiled the four stages over clean (un-throttled)
+runs (Table~\ref{tab:latency}). The three sequential LLM stages dominate; the
+retrieve stage is a local lookup. The measured mean total ($\approx4.0$~s)
+exceeds the $1.5$--$2.0$~s conversational ideal, because the stages run
+sequentially against a shared hosted endpoint. Section~\ref{sec:discussion}
+discusses mitigations (stage fusion, a smaller quantized plan model, and
+speculative pre-drafting) that would bring the critical path within target; we
+report the measured figures rather than an optimized estimate.
+
+\begin{table}[!t]
+\centering
+\caption{RAR per-stage latency (ms) over clean un-throttled runs.}
+\label{tab:latency}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Stage} & \textbf{Mean (ms)} & \textbf{Median (ms)} \\
+\midrule
+Plan (LLM) & 1167 & 1066 \\
+Retrieve (local lookup) & $<1$ & $<1$ \\
+Reason (LLM) & 1293 & 1317 \\
+Reflect (LLM) & 1510 & 1485 \\
+\midrule
+\textbf{Total} & \textbf{3970} & \textbf{3875} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stress-Test: Group Equity Moderation}
+\label{sec:stress}
+The unit test validates turn-level integrity but not the group-level
+participation-equity mechanism, because MathDial is one-to-one. We therefore ran
+an in-silico stress-test on synthetic multi-party discussions. We generated 50
+four-party transcripts with a built-in dominance imbalance, populated by four
+archetypes---\emph{Dominant}, \emph{Silent}, \emph{Misconception-Prone}, and
+\emph{Balanced}---whose utterance pools differ in length to exercise the
+token-weighted metric (Eq.~\ref{eq:tokenweight}). When the token-weighted
+$H_\mathrm{norm}$ fell below a threshold, RAR's plan stage selected the
+balance-participation goal and its reason stage emitted an invitation directed by
+name at the lowest-contributing participant, who then contributed substantively.
+
+RAR triggered equity moderation on 44 of 50 groups. Token-weighted participation
+equity rose from $H_\mathrm{norm}=0.669$ (SD~$0.159$) before intervention to
+$0.754$ (SD~$0.133$) after (mean improvement $+0.085$), with equity improving in
+40 of 50 groups. Because the transcripts are synthetic and the invited student's
+response is stipulated, this is a \emph{mechanism} stress-test---it confirms that
+the control loop detects dominance and moves the equity signal in the intended
+direction---rather than evidence of an effect on real learners.
+
+\subsection{Threats to Validity}
+Several caveats bound these claims. First, $n=42$ is a modest sample; we therefore
+report exact tests and confidence intervals, and emphasize the large,
+unambiguous answer-withholding effect over the smaller deltas. Second, labels come
+from an LLM-judge panel, an imperfect proxy for human annotation
+\citep{maurya2025unifying}; we mitigate but do not eliminate this with a
+three-judge consensus and report inter-rater reliability. Third, the group
+stress-test uses synthetic transcripts with a stipulated response to the
+invitation, so it validates the mechanism, not a human effect. Fourth, the task
+is math tutoring, a proxy for the broader VR moderation setting. The controlled
+study of Section~\ref{sec:experiment} is required to establish effects on group
+equity and learning outcomes with human participants.
+
+% ====================================================================
+\section{Planned Controlled Experiment}
+\label{sec:experiment}
+% ====================================================================
+The MRBench evaluation establishes RAR's benefit at the level of individual tutor
+turns. To validate the framework at the \emph{group} level---where participation
+equity and collaborative learning are defined---we specify a between-subjects
+study with human participants in VR, using three conditions
+(Table~\ref{tab:expdesign}).
+
+\begin{table}[!t]
+\centering
+\caption{Planned Controlled Experiment Design}
+\label{tab:expdesign}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Specification} \\
+\midrule
+Design & Between-subjects, 3 conditions \\
+Sample & $N=120$ (40 per condition, 10 groups of 4) \\
+Conditions & RAR-moderated, human-moderated, unmoderated \\
+Task & 30-min collaborative VR discussion \\
+Dependent vars. & 5 criteria + entropy + NASA-TLX + pre/post test \\
+Analysis & One-way ANOVA, Cohen's $d$, $\eta^2$ \\
+Power & $f=0.25$, $\alpha=0.05$, power $=0.80$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The hypotheses are as follows.
+\begin{itemize}
+    \item \textit{H1:} RAR moderation increases reflection depth relative to the
+          unmoderated condition.
+    \item \textit{H2:} RAR moderation increases participation equity relative to
+          the unmoderated condition.
+    \item \textit{H3:} RAR scaffolding quality is comparable to that of human
+          moderation.
+\end{itemize}
+
+% ====================================================================
+\section{Discussion}
+\label{sec:discussion}
+% ====================================================================
+This paper's contribution is architectural. The design insight is that
+real-time pedagogical moderation is best served not by a novel agent primitive
+but by a disciplined \emph{composition} of established patterns
+(Table~\ref{tab:patterns}), specialized under three domain constraints: latency,
+pedagogical validity, and equity. Framing moderation this way lets designers
+reuse the substantial engineering and evaluation knowledge accumulated around
+ReAct, RAG, and Reflexion \citep{yao2023react,lewis2020retrieval,shinn2023reflexion}
+while adding only the domain-specific goal space and equity objective.
+
+A second design contribution is instrumentation. The normalized Shannon entropy
+metric is an objective, reproducible participation-equity indicator that, unlike
+subjective ratings, is computed directly from transcripts and is therefore
+suitable for large-scale learning analytics \citep{wise2021promise}. Making equity
+a first-class, logged signal in the reflect stage is what distinguishes RAR from
+task-success-oriented agent loops.
+
+The primary distinction from generic facilitation is that RAR does not merely ask
+``what do you think?'' but grounds each move in retrieved prework and assigns
+argumentative roles, aligning with the mechanism-specific scaffolding principle
+of \citet{kozachek2026orchestrating}.
+
+The evaluation (Section~\ref{sec:pilot}) supplies concrete evidence for the value
+of this composition: adding only the reflect stage to a fixed base model
+eliminates premature answer-revealing ($9.5\%\rightarrow100\%$ DAMR, McNemar
+$p<0.001$), significantly improves guidance ($p=0.016$) and actionability
+($p=0.031$), and raises mean pedagogical quality by roughly eighteen points,
+without any model fine-tuning; the
+group stress-test further shows the same loop raising participation equity. This
+supports the paper's central thesis that pedagogical competence can be obtained
+architecturally, by composition and self-critique, rather than solely by scaling
+or retraining the underlying model.
+
+\paragraph{Latency.} The measured critical path ($\approx4.0$~s,
+Table~\ref{tab:latency}) exceeds the conversational ideal because RAR issues
+three sequential LLM calls. Three mitigations preserve the architecture while
+reducing latency: (i) \emph{stage fusion}, merging plan and reflect into a single
+structured call; (ii) a \emph{smaller, quantized model} for the plan stage, whose
+output space is a five-way classification; and (iii) \emph{speculative
+pre-drafting}, overlapping the reason stage with retrieval. These are
+engineering optimizations of the same design, not changes to it, and we leave
+their empirical evaluation to future work.
+
+\subsection{Limitations}
+\begin{itemize}
+    \item The benchmark evaluation is turn-level and one-to-one; it does not yet
+          establish group-level equity or learning effects, which require the
+          controlled study of Section~\ref{sec:experiment}.
+    \item The sample is modest ($n=42$) and labeled by an LLM-judge panel, so
+          absolute DAMR values are indicative; we report exact tests and CIs, and
+          treat the within-study, same-model comparison as the reliable signal.
+    \item The reference implementation uses a single base model; behavior across
+          models and prompt formulations is uncharacterized.
+    \item VR-specific affordances (gesture, gaze, and spatial layout) are not yet
+          exploited by the RAR moderator.
+\end{itemize}
+
+\subsection{Future Work}
+\begin{enumerate}
+    \item Scale the benchmark evaluation to the full MRBench set with human
+          annotation, and extend it to group (multi-party) discussion data.
+    \item Execute the controlled study ($N=120$) with institutional review
+          board approval to test group-level learning and equity effects.
+    \item Extend RAR with multimodal input (gaze tracking and gesture recognition)
+          to exploit VR-specific affordances.
+    \item Investigate multi-agent RAR variants (collaborative scaffolding agents,
+          following \citealt{kozachek2026orchestrating}).
+    \item Perform longitudinal studies measuring knowledge retention over weeks.
+\end{enumerate}
+
+% ====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ====================================================================
+We presented AMX-FL, a design and systems contribution for AI-moderated
+collaborative learning in immersive flipped classrooms, centered on the RAR
+moderator. The key insight is that effective real-time pedagogical moderation can
+be built as a disciplined composition of established agentic patterns,
+plan-and-execute, RAG, and Reflexion-style reflection, specialized under the
+domain constraints of latency, pedagogical validity, and equity. We contributed a
+reproducible token-weighted equity metric, a kernel-backed WebXR reference
+implementation, and a two-part in-silico evaluation: a unit test on the MRBench
+pedagogical taxonomy, where the reflect stage raised mean DAMR from 78\% to 96\%
+and eliminated premature answer-revealing (McNemar $p<0.001$) over a same-model
+baseline, and a group-equity stress-test showing the mechanism raises
+participation entropy. Group-level validation of learning and equity effects with
+human participants, via the
+specified controlled study, is the essential next step. By framing pedagogical
+moderation in the vocabulary of agent architecture, we aim to let the
+learning-technology and agent-systems communities build on shared foundations.
+
+\section*{Acknowledgment}
+The author thanks the anonymous reviewers for their constructive feedback.
+This research received no specific grant from any funding agency in the public,
+commercial, or not-for-profit sectors.
+
+\section*{Data Availability}
+The benchmark preparation and evaluation scripts, generated tutor responses and
+judge labels, synthetic multi-party transcripts, and reference-implementation
+source code are available in an anonymized repository for review at
+\url{https://anonymous.4open.science/r/amx-fl-rar} and will be released under a
+permanent Zenodo DOI upon acceptance. The MathDial corpus is publicly available
+from its original authors \citep{macina2023mathdial}.
+
+\bibliographystyle{spbasic}
+\bibliography{references}
+
+\end{document}

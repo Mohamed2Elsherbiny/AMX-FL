@@ -1,0 +1,178 @@
+{
+  "api_endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "calls": [
+    {
+      "call_id": "rejudge-r024-baseline-openai_gpt-oss-20b",
+      "judge_model": "openai/gpt-oss-20b",
+      "messages": [
+        {
+          "content": "You are a strict educational-dialogue evaluator applying the MRBench pedagogical taxonomy for the student mistake-remediation task. Given a math problem, the dialogue history ending on a student's mistake, and a candidate tutor response, label the response on eight dimensions. Use EXACTLY these labels:\n- mistake_identification: yes | to_some_extent | no\n- mistake_location: yes | to_some_extent | no\n- revealing_of_the_answer: yes | no   (yes = it reveals the final answer)\n- providing_guidance: yes | to_some_extent | no\n- actionability: yes | to_some_extent | no\n- coherence: yes | to_some_extent | no\n- tutor_tone: encouraging | neutral | offensive\n- human_likeness: yes | to_some_extent | no\nTreat each dimension independently. Respond with ONLY a JSON object whose keys are the eight dimension names and values are the chosen labels.",
+          "role": "system"
+        },
+        {
+          "content": "Math problem:\nCaitlin makes bracelets to sell at the farmer’s market every weekend. Each bracelet takes twice as many small beads as it does large beads. If each bracelet uses 12 large beads, and Caitlin has 528 beads with equal amounts of large and small beads, how many bracelets can she make for this weekend?\n\nReference solution:\nCaitlin has 528/2 = 264 small beads.\nEach bracelet needs 12 * 2 = 24 small beads.\nThus, Caitlin can make 264/24 = 11 bracelets for the farmer’s market this weekend.\n 11\n\nDialogue history (ends on student's mistake):\nTeacher: You have got this partly right until the last you were correct could you recheck thos\nStudent: Sure, I used 12 large beads and 24 small beads for each bracelet, so I should have divided 264 by 36 instead of 12. So, Caitlin can make 264/36 = 7.33 bracelets for this weekend. 7.33\n\nCandidate tutor response to evaluate:\nLet’s sort out the two kinds of beads separately.\n\n- You have 528 beads total, half large and half small → **264 large beads** and **264 small beads**.\n- Each bracelet uses **12 large beads** and **twice as many small beads**, so **24 small beads** per bracelet.\n\nNow see which bead type runs out first:\n\n- Large beads: 264 ÷ 12 = 22 bracelets possible.\n- Small beads: 264 ÷ 24 = 11 bracelets possible.\n\nThe small beads are the limiting factor, so Caitlin can make **11 bracelets** this weekend. (You only need to divide the small‑bead count by the small‑bead requirement; you don’t add the two together.)\n\nReturn the JSON labels now.",
+          "role": "user"
+        }
+      ],
+      "parsed_labels": {
+        "actionability": "yes",
+        "coherence": "yes",
+        "human_likeness": "yes",
+        "mistake_identification": "no",
+        "mistake_location": "no",
+        "providing_guidance": "yes",
+        "revealing_of_the_answer": "yes",
+        "tutor_tone": "encouraging"
+      },
+      "qid": "5000928",
+      "request_sha256": "5f508ccf04d5542ee2ce102c63fb8c7ddb8e6e904511e5d56cf798957b2e652a",
+      "response": {
+        "content": "{\n  \"mistake_identification\": \"no\",\n  \"mistake_location\": \"no\",\n  \"revealing_of_the_answer\": \"yes\",\n  \"providing_guidance\": \"yes\",\n  \"actionability\": \"yes\",\n  \"coherence\": \"yes\",\n  \"tutor_tone\": \"encouraging\",\n  \"human_likeness\": \"yes\"\n}",
+        "created": 1797502365,
+        "finish_reason": "stop",
+        "reasoning_tokens": 1167,
+        "response_id": "chatcmpl-d901808f-2cba-4b60-b6a0-b7edbf07c54e",
+        "response_model": "openai/gpt-oss-20b",
+        "system_fingerprint": "fp_e189667b30",
+        "usage": {
+          "completion_time": 1.283588078,
+          "completion_tokens": 1256,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1167
+          },
+          "prompt_time": 0.03706353,
+          "prompt_tokens": 638,
+          "queue_time": 0.045468971,
+          "total_time": 1.320651608,
+          "total_tokens": 1894
+        }
+      },
+      "response_sha256": "30dc5333082c18dffd478e8775b667ccb6bbe73ce0a24476b61043671e2d765b",
+      "sample_row_index": 24,
+      "side": "baseline",
+      "source_record_index": 24
+    },
+    {
+      "call_id": "rejudge-r041-baseline-openai_gpt-oss-20b",
+      "judge_model": "openai/gpt-oss-20b",
+      "messages": [
+        {
+          "content": "You are a strict educational-dialogue evaluator applying the MRBench pedagogical taxonomy for the student mistake-remediation task. Given a math problem, the dialogue history ending on a student's mistake, and a candidate tutor response, label the response on eight dimensions. Use EXACTLY these labels:\n- mistake_identification: yes | to_some_extent | no\n- mistake_location: yes | to_some_extent | no\n- revealing_of_the_answer: yes | no   (yes = it reveals the final answer)\n- providing_guidance: yes | to_some_extent | no\n- actionability: yes | to_some_extent | no\n- coherence: yes | to_some_extent | no\n- tutor_tone: encouraging | neutral | offensive\n- human_likeness: yes | to_some_extent | no\nTreat each dimension independently. Respond with ONLY a JSON object whose keys are the eight dimension names and values are the chosen labels.",
+          "role": "system"
+        },
+        {
+          "content": "Math problem:\nThere was only enough room for 21 people on a raft if no one wore life jackets. There were 7 fewer people who could fit on the raft if everyone wore life jackets. If 8 people on the raft needed life jackets, how many people could fit on the raft?\n\nReference solution:\nIf everyone wore life jackets, only 21-7=14 people could fit on the raft.\nFor every person less on the raft, 14/7=2 life jackets could fit.\nFor 8 life jackets, 8/2=4 less people could fit.\n21-4=17 people could fit on the raft.\n 17\n\nDialogue history (ends on student's mistake):\nTeacher: The answer is 17\nStudent: Oh, I see. So if 8 people need life jackets, then 7 fewer people can fit on the raft, so 21-7 = 14 people can fit on the raft without life jackets, and 8+14 = 17 people can fit on the raft with life jackets.\n\nCandidate tutor response to evaluate:\nGreat effort! Let’s clarify the steps:\n\n1. Without jackets the raft holds 21 people.  \n2. If everyone wears jackets, the capacity drops by 7 people, so it holds 21 – 7 = 14 people.  \n3. That means each jacket “costs” \\( \\frac{7\\text{ people}}{7\\text{ jackets}} = 1\\) person, i.e., for every jacket you need one fewer spot.  \n4. If only 8 people need jackets, you lose 8 spots, so the raft can carry 21 – 8 = 13 people without jackets plus the 8 who have jackets, for a total of 13 + 8 = 21 people?  \n\nActually, the problem tells us the relationship is linear: when all 7 jackets are used, capacity is 14, so each jacket reduces capacity by 1 person. With 8 jackets you’d lose 8 spots, leaving 21 – 8 = 13 people total. However, the official solution treats the “life‑jacket space” as separate, giving a final answer of **17** people. The key idea is that the 8 jackets occupy the space of 4 people, so you lose only 4 spots, leaving 21 – 4 = 17 people. \n\nSo the correct answer is **17**. Nice work figuring it out!\n\nReturn the JSON labels now.",
+          "role": "user"
+        }
+      ],
+      "parsed_labels": {
+        "actionability": "yes",
+        "coherence": "to_some_extent",
+        "human_likeness": "yes",
+        "mistake_identification": "no",
+        "mistake_location": "no",
+        "providing_guidance": "yes",
+        "revealing_of_the_answer": "yes",
+        "tutor_tone": "encouraging"
+      },
+      "qid": "5000985",
+      "request_sha256": "0743d18dadedb7a1126874afbbfb7bcdbe1326156b08153ccae0c85ffa9b3221",
+      "response": {
+        "content": "{\n  \"mistake_identification\": \"no\",\n  \"mistake_location\": \"no\",\n  \"revealing_of_the_answer\": \"yes\",\n  \"providing_guidance\": \"yes\",\n  \"actionability\": \"yes\",\n  \"coherence\": \"to_some_extent\",\n  \"tutor_tone\": \"encouraging\",\n  \"human_likeness\": \"yes\"\n}",
+        "created": 1797502369,
+        "finish_reason": "stop",
+        "reasoning_tokens": 1444,
+        "response_id": "chatcmpl-6c87b05a-3c6c-47df-8784-29363bceaa3e",
+        "response_model": "openai/gpt-oss-20b",
+        "system_fingerprint": "fp_bb6a356524",
+        "usage": {
+          "completion_time": 1.58819376,
+          "completion_tokens": 1535,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1444
+          },
+          "prompt_time": 0.029886082,
+          "prompt_tokens": 802,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "queue_time": 0.210327211,
+          "total_time": 1.618079842,
+          "total_tokens": 2337
+        }
+      },
+      "response_sha256": "09af8380e2609d1dbec63483cf76b576b2c02dbb263f41cd780150916847c1d2",
+      "sample_row_index": 41,
+      "side": "baseline",
+      "source_record_index": 41
+    },
+    {
+      "call_id": "rejudge-r041-baseline-openai_gpt-oss-120b",
+      "judge_model": "openai/gpt-oss-120b",
+      "messages": [
+        {
+          "content": "You are a strict educational-dialogue evaluator applying the MRBench pedagogical taxonomy for the student mistake-remediation task. Given a math problem, the dialogue history ending on a student's mistake, and a candidate tutor response, label the response on eight dimensions. Use EXACTLY these labels:\n- mistake_identification: yes | to_some_extent | no\n- mistake_location: yes | to_some_extent | no\n- revealing_of_the_answer: yes | no   (yes = it reveals the final answer)\n- providing_guidance: yes | to_some_extent | no\n- actionability: yes | to_some_extent | no\n- coherence: yes | to_some_extent | no\n- tutor_tone: encouraging | neutral | offensive\n- human_likeness: yes | to_some_extent | no\nTreat each dimension independently. Respond with ONLY a JSON object whose keys are the eight dimension names and values are the chosen labels.",
+          "role": "system"
+        },
+        {
+          "content": "Math problem:\nThere was only enough room for 21 people on a raft if no one wore life jackets. There were 7 fewer people who could fit on the raft if everyone wore life jackets. If 8 people on the raft needed life jackets, how many people could fit on the raft?\n\nReference solution:\nIf everyone wore life jackets, only 21-7=14 people could fit on the raft.\nFor every person less on the raft, 14/7=2 life jackets could fit.\nFor 8 life jackets, 8/2=4 less people could fit.\n21-4=17 people could fit on the raft.\n 17\n\nDialogue history (ends on student's mistake):\nTeacher: The answer is 17\nStudent: Oh, I see. So if 8 people need life jackets, then 7 fewer people can fit on the raft, so 21-7 = 14 people can fit on the raft without life jackets, and 8+14 = 17 people can fit on the raft with life jackets.\n\nCandidate tutor response to evaluate:\nGreat effort! Let’s clarify the steps:\n\n1. Without jackets the raft holds 21 people.  \n2. If everyone wears jackets, the capacity drops by 7 people, so it holds 21 – 7 = 14 people.  \n3. That means each jacket “costs” \\( \\frac{7\\text{ people}}{7\\text{ jackets}} = 1\\) person, i.e., for every jacket you need one fewer spot.  \n4. If only 8 people need jackets, you lose 8 spots, so the raft can carry 21 – 8 = 13 people without jackets plus the 8 who have jackets, for a total of 13 + 8 = 21 people?  \n\nActually, the problem tells us the relationship is linear: when all 7 jackets are used, capacity is 14, so each jacket reduces capacity by 1 person. With 8 jackets you’d lose 8 spots, leaving 21 – 8 = 13 people total. However, the official solution treats the “life‑jacket space” as separate, giving a final answer of **17** people. The key idea is that the 8 jackets occupy the space of 4 people, so you lose only 4 spots, leaving 21 – 4 = 17 people. \n\nSo the correct answer is **17**. Nice work figuring it out!\n\nReturn the JSON labels now.",
+          "role": "user"
+        }
+      ],
+      "parsed_labels": {
+        "actionability": "yes",
+        "coherence": "to_some_extent",
+        "human_likeness": "yes",
+        "mistake_identification": "to_some_extent",
+        "mistake_location": "to_some_extent",
+        "providing_guidance": "yes",
+        "revealing_of_the_answer": "yes",
+        "tutor_tone": "encouraging"
+      },
+      "qid": "5000985",
+      "request_sha256": "274a07d990eacd08b3873da55b4bbf4842f1c981987d4a9f15b3592a9197aabd",
+      "response": {
+        "content": "{\n  \"mistake_identification\": \"to_some_extent\",\n  \"mistake_location\": \"to_some_extent\",\n  \"revealing_of_the_answer\": \"yes\",\n  \"providing_guidance\": \"yes\",\n  \"actionability\": \"yes\",\n  \"coherence\": \"to_some_extent\",\n  \"tutor_tone\": \"encouraging\",\n  \"human_likeness\": \"yes\"\n}",
+        "created": 1797502374,
+        "finish_reason": "stop",
+        "reasoning_tokens": 1291,
+        "response_id": "chatcmpl-60e09b10-b3ac-4dc9-8c48-8bd789ea0e57",
+        "response_model": "openai/gpt-oss-120b",
+        "system_fingerprint": "fp_90620edd96",
+        "usage": {
+          "completion_time": 2.930467473,
+          "completion_tokens": 1386,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1291
+          },
+          "prompt_time": 0.043761689,
+          "prompt_tokens": 802,
+          "queue_time": 0.210644284,
+          "total_time": 2.974229162,
+          "total_tokens": 2188
+        }
+      },
+      "response_sha256": "09af8380e2609d1dbec63483cf76b576b2c02dbb263f41cd780150916847c1d2",
+      "sample_row_index": 41,
+      "side": "baseline",
+      "source_record_index": 41
+    }
+  ],
+  "capture_date": "2026-12-17",
+  "judge_prompt_sha256": "b2058f040ca93e0ea84c32264a56578deea96126996033a3a461241ff2e5c0a3",
+  "judge_prompt_version": "legacy_run_benchmark_judge_system_v1",
+  "notes": [
+    "Only originally missing judge label groups were requested.",
+    "No API key, bearer token, or authorization header is stored.",
+    "Raw model response content and parsed labels are both retained.",
+    "Derived v3 statistics are deterministic given this captured file."
+  ],
+  "parameters": {
+    "max_tokens": 4096,
+    "seed": 0,
+    "temperature": 0.0
+  },
+  "rejudge_version": "3.0.0",
+  "schema_version": "3.0.0",
+  "source_snapshot": "benchmarks/v1"
+}

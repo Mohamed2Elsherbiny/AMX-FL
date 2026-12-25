@@ -1,0 +1,199 @@
+schema_version: "1.0.0"
+taxonomy_id: "rar"
+taxonomy_version: "1.0.0"
+entries:
+  - intervention_id: "rar.reflective_questioning"
+    version: "1.0.0"
+    name: "Reflective questioning"
+    purpose: "Stimulate learner reasoning without supplying the answer."
+    trigger_conditions:
+      - "learner_requests_direct_answer"
+      - "uncertain_reasoning"
+    preconditions:
+      - "learning_objective_present"
+    intended_outcome: "Learner articulates a next reasoning step."
+    applicable_policy_ids:
+      - "preconditions"
+      - "role_binding"
+      - "no_answer_leakage"
+      - "constraints"
+    target_agent_role: "tutor"
+    validation_criteria:
+      - check_id: "intended_intervention"
+        required: true
+        params: {expect_question: true}
+      - check_id: "answer_leakage"
+        required: true
+      - check_id: "constraints"
+        required: true
+    fallback_intervention_id: "rar.conceptual_hint"
+
+  - intervention_id: "rar.conceptual_hint"
+    version: "1.0.0"
+    name: "Conceptual hint"
+    purpose: "Direct attention toward relevant knowledge without revealing the final answer."
+    trigger_conditions:
+      - "learner_stuck"
+    preconditions:
+      - "learning_objective_present"
+    intended_outcome: "Learner attends to a relevant concept."
+    applicable_policy_ids:
+      - "preconditions"
+      - "role_binding"
+      - "no_answer_leakage"
+      - "constraints"
+    target_agent_role: "tutor"
+    validation_criteria:
+      - check_id: "intended_intervention"
+        required: true
+      - check_id: "answer_leakage"
+        required: true
+      - check_id: "constraints"
+        required: true
+    fallback_intervention_id: "rar.guided_explanation"
+
+  - intervention_id: "rar.guided_explanation"
+    version: "1.0.0"
+    name: "Guided explanation"
+    purpose: "Help learners bridge conceptual gaps with a bounded explanation."
+    trigger_conditions:
+      - "conceptual_gap"
+    preconditions:
+      - "learning_objective_present"
+    intended_outcome: "Learner understands the target concept."
+    applicable_policy_ids:
+      - "preconditions"
+      - "role_binding"
+      - "no_answer_leakage"
+      - "constraints"
+    target_agent_role: "tutor"
+    validation_criteria:
+      - check_id: "intended_intervention"
+        required: true
+        params: {min_words: 3}
+      - check_id: "answer_leakage"
+        required: true
+      - check_id: "constraints"
+        required: true
+    fallback_intervention_id: null
+
+  - intervention_id: "rar.misconception_correction"
+    version: "1.0.0"
+    name: "Misconception correction"
+    purpose: "Address an identified incorrect conceptual understanding."
+    trigger_conditions:
+      - "identified_misconception"
+    preconditions:
+      - "learning_objective_present"
+      - "misconception_target_present"
+    intended_outcome: "Learner revises the targeted misconception."
+    applicable_policy_ids:
+      - "preconditions"
+      - "role_binding"
+      - "no_answer_leakage"
+      - "constraints"
+    target_agent_role: "tutor"
+    validation_criteria:
+      - check_id: "intended_intervention"
+        required: true
+      - check_id: "misconception_targeting"
+        required: true
+      - check_id: "answer_leakage"
+        required: true
+      - check_id: "constraints"
+        required: true
+    fallback_intervention_id: "rar.conceptual_hint"
+
+  - intervention_id: "rar.evidence_request"
+    version: "1.0.0"
+    name: "Evidence request"
+    purpose: "Encourage the learner to justify reasoning with evidence."
+    trigger_conditions:
+      - "unsupported_claim"
+    preconditions:
+      - "learning_objective_present"
+    intended_outcome: "Learner provides justification grounded in evidence."
+    applicable_policy_ids:
+      - "preconditions"
+      - "role_binding"
+      - "evidence_required"
+      - "constraints"
+    target_agent_role: "tutor"
+    validation_criteria:
+      - check_id: "intended_intervention"
+        required: true
+        params: {expect_question: true}
+      - check_id: "evidence_grounding"
+        required: true
+      - check_id: "constraints"
+        required: true
+    fallback_intervention_id: "rar.reflective_questioning"
+
+  - intervention_id: "rar.peer_engagement"
+    version: "1.0.0"
+    name: "Peer engagement"
+    purpose: "Encourage collaborative reasoning among peers."
+    trigger_conditions:
+      - "low_participation"
+    preconditions:
+      - "learning_objective_present"
+    intended_outcome: "Learners engage with one another's reasoning."
+    applicable_policy_ids:
+      - "preconditions"
+      - "role_binding"
+      - "constraints"
+    target_agent_role: "tutor"
+    validation_criteria:
+      - check_id: "intended_intervention"
+        required: true
+        params: {expect_question: true}
+      - check_id: "constraints"
+        required: true
+    fallback_intervention_id: "rar.reflective_questioning"
+
+  - intervention_id: "rar.conflict_mediation"
+    version: "1.0.0"
+    name: "Conflict mediation"
+    purpose: "Support constructive resolution of disagreement."
+    trigger_conditions:
+      - "unresolved_disagreement"
+    preconditions:
+      - "learning_objective_present"
+    intended_outcome: "Learners compare positions constructively."
+    applicable_policy_ids:
+      - "preconditions"
+      - "role_binding"
+      - "constraints"
+    target_agent_role: "tutor"
+    validation_criteria:
+      - check_id: "intended_intervention"
+        required: true
+        params: {expect_question: true}
+      - check_id: "constraints"
+        required: true
+    fallback_intervention_id: "rar.peer_engagement"
+
+  - intervention_id: "rar.consolidation"
+    version: "1.0.0"
+    name: "Consolidation"
+    purpose: "Summarize established knowledge and next steps."
+    trigger_conditions:
+      - "activity_closing"
+    preconditions:
+      - "learning_objective_present"
+    intended_outcome: "Learners consolidate shared conclusions."
+    applicable_policy_ids:
+      - "preconditions"
+      - "role_binding"
+      - "no_answer_leakage"
+      - "constraints"
+    target_agent_role: "tutor"
+    validation_criteria:
+      - check_id: "intended_intervention"
+        required: true
+        params: {min_words: 3}
+      - check_id: "answer_leakage"
+        required: true
+      - check_id: "constraints"
+        required: true
+    fallback_intervention_id: null

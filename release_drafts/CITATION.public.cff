@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper and archived artifact below."
+title: >-
+  Designing an Agentic Moderator for Immersive Flipped Learning:
+  The Retrieve-Augmented Reflection (RAR) Architecture
+abstract: >-
+  A design and systems contribution presenting the AI-Moderated Extended-Reality
+  Flipped Learning (AMX-FL) system and its Agentic Retrieve-Augmented Reflection
+  (RAR) moderator: a domain-specialized composition of plan-and-execute,
+  retrieval-augmented generation, and Reflexion-style self-critique for real-time
+  pedagogical moderation. Evaluated with an MRBench/MathDial unit test and a
+  synthetic multi-party group-equity stress-test.
+authors:
+  - family-names: Abdelaziz
+    given-names: Mohamed Ibrahim
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0008-9652-2159"
+keywords:
+  - agentic artificial intelligence
+  - agent architecture
+  - collaborative learning
+  - flipped classroom
+  - virtual reality
+  - participation equity
+  - retrieval-augmented generation
+  - LLM-as-judge
+version: "1.0.0"
+date-released: "YYYY-MM-DD"
+repository-code: "https://github.com/REPLACE_ORG/REPLACE_REPO"
+url: "https://doi.org/10.5281/zenodo.REPLACE_CONCEPT"
+doi: "10.5281/zenodo.REPLACE_CONCEPT"
+license: MIT
+# NOTE: mixed licensing — software is MIT; paper, generated data and artifacts are
+# CC-BY-4.0; MathDial subset is third-party CC-BY-4.0. Update repository metadata
+# (e.g., Zenodo license/notes) accordingly.
+preferred-citation:
+  type: article
+  title: >-
+    Designing an Agentic Moderator for Immersive Flipped Learning:
+    The Retrieve-Augmented Reflection (RAR) Architecture
+  authors:
+    - family-names: Abdelaziz
+      given-names: Mohamed Ibrahim
+      orcid: "https://orcid.org/0009-0008-9652-2159"
+  # journal/venue TBD; update after acceptance/preprint posting
+  year: 2026
+  # doi: "10.xxxx/REPLACE_PAPER_DOI"  # add when available

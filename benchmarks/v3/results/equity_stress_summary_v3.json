@@ -1,0 +1,390 @@
+{
+  "analysis_version": "3.0.0",
+  "group_seed_base": 1000,
+  "h_after_mean": 0.7423,
+  "h_after_sd": 0.1254,
+  "h_before_mean": 0.6083,
+  "h_before_sd": 0.134,
+  "label_independent": true,
+  "mean_delta": 0.1341,
+  "method_changes_from_v1": [
+    "all roster participants remain in denominator including zero-token contributors",
+    "tutor/system turns excluded from learner participation",
+    "explicit metric version recorded",
+    "v1 frozen results preserved untouched under benchmarks/v1"
+  ],
+  "metric": "equity_token_metric@2.0.0",
+  "n_groups": 50,
+  "n_improved": 50,
+  "n_intervened": 50,
+  "note": "Synthetic equity stress-test does not depend on judge labels; recomputed from frozen v1 inputs with metric version 2.0.0.",
+  "per_group": [
+    {
+      "group": 1,
+      "h_after": 0.5181,
+      "h_before": 0.411,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 2,
+      "h_after": 0.9166,
+      "h_before": 0.7844,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 3,
+      "h_after": 0.7825,
+      "h_before": 0.666,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 4,
+      "h_after": 0.8241,
+      "h_before": 0.6715,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 5,
+      "h_after": 0.8387,
+      "h_before": 0.6966,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 6,
+      "h_after": 0.8095,
+      "h_before": 0.705,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 7,
+      "h_after": 0.7528,
+      "h_before": 0.6043,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 8,
+      "h_after": 0.7243,
+      "h_before": 0.5857,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 9,
+      "h_after": 0.5558,
+      "h_before": 0.4201,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 10,
+      "h_after": 0.8268,
+      "h_before": 0.7085,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 11,
+      "h_after": 0.6979,
+      "h_before": 0.5422,
+      "intervened": true,
+      "invited_participant": "Carlos"
+    },
+    {
+      "group": 12,
+      "h_after": 0.5145,
+      "h_before": 0.3598,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 13,
+      "h_after": 0.7893,
+      "h_before": 0.6399,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 14,
+      "h_after": 0.5558,
+      "h_before": 0.3969,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 15,
+      "h_after": 0.6278,
+      "h_before": 0.505,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 16,
+      "h_after": 0.8554,
+      "h_before": 0.694,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 17,
+      "h_after": 0.7336,
+      "h_before": 0.5786,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 18,
+      "h_after": 0.7154,
+      "h_before": 0.5754,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 19,
+      "h_after": 0.9332,
+      "h_before": 0.8154,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 20,
+      "h_after": 0.8147,
+      "h_before": 0.6688,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 21,
+      "h_after": 0.7085,
+      "h_before": 0.5372,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 22,
+      "h_after": 0.6444,
+      "h_before": 0.5011,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 23,
+      "h_after": 0.754,
+      "h_before": 0.6339,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 24,
+      "h_after": 0.6432,
+      "h_before": 0.5023,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 25,
+      "h_after": 0.5816,
+      "h_before": 0.4716,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 26,
+      "h_after": 0.6768,
+      "h_before": 0.5362,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 27,
+      "h_after": 0.7908,
+      "h_before": 0.6394,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 28,
+      "h_after": 0.9087,
+      "h_before": 0.7761,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 29,
+      "h_after": 0.9346,
+      "h_before": 0.8167,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 30,
+      "h_after": 0.7732,
+      "h_before": 0.6578,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 31,
+      "h_after": 0.7316,
+      "h_before": 0.6168,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 32,
+      "h_after": 0.6983,
+      "h_before": 0.5675,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 33,
+      "h_after": 0.7512,
+      "h_before": 0.6324,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 34,
+      "h_after": 0.6018,
+      "h_before": 0.4485,
+      "intervened": true,
+      "invited_participant": "Carlos"
+    },
+    {
+      "group": 35,
+      "h_after": 0.7992,
+      "h_before": 0.6822,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 36,
+      "h_after": 0.5449,
+      "h_before": 0.4063,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 37,
+      "h_after": 0.8492,
+      "h_before": 0.7406,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 38,
+      "h_after": 0.7136,
+      "h_before": 0.5479,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 39,
+      "h_after": 0.6282,
+      "h_before": 0.4885,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 40,
+      "h_after": 0.89,
+      "h_before": 0.7657,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 41,
+      "h_after": 0.7636,
+      "h_before": 0.632,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 42,
+      "h_after": 0.7808,
+      "h_before": 0.6591,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 43,
+      "h_after": 0.8034,
+      "h_before": 0.679,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 44,
+      "h_after": 0.8439,
+      "h_before": 0.7065,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 45,
+      "h_after": 0.9205,
+      "h_before": 0.7909,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 46,
+      "h_after": 0.8885,
+      "h_before": 0.787,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 47,
+      "h_after": 0.8091,
+      "h_before": 0.6857,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 48,
+      "h_after": 0.3494,
+      "h_before": 0.1615,
+      "intervened": true,
+      "invited_participant": "Carlos"
+    },
+    {
+      "group": 49,
+      "h_after": 0.6677,
+      "h_before": 0.5463,
+      "intervened": true,
+      "invited_participant": "Diana"
+    },
+    {
+      "group": 50,
+      "h_after": 0.8783,
+      "h_before": 0.7671,
+      "intervened": true,
+      "invited_participant": "Diana"
+    }
+  ],
+  "schema_version": "3.0.0",
+  "seed": 2025,
+  "simulation_note": "Synthetic mechanism stress-test only; the invited learner's reply is stipulated, not observed human behavior.",
+  "stress_test_version": "2.0.0",
+  "threshold": 0.85,
+  "v1_reference": {
+    "h_after_mean": 0.754,
+    "h_after_sd": 0.133,
+    "h_before_mean": 0.669,
+    "h_before_sd": 0.159,
+    "mean_delta": 0.085,
+    "metric": "token_weighted_Hnorm",
+    "n_groups": 50,
+    "n_improved": 40,
+    "n_intervened": 44,
+    "threshold": 0.85
+  }
+}

@@ -1,0 +1,13 @@
+# Python dependencies for the reproducibility pipeline (code/).
+# Tested with Python 3.11+.
+
+httpx>=0.27
+python-dotenv>=1.0
+numpy>=1.26
+scipy>=1.11
+
+# Reference implementation (code/vr_chatroom/) additionally needs:
+fastapi>=0.110
+uvicorn[standard]>=0.29
+websockets>=12.0
+pyyaml>=6.0
