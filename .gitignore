@@ -28,3 +28,8 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# Internal publication working documents
+PUBLICATION_RELEASE_PROMPT.md
+PUBLICATION_RELEASE_AUDIT.md
+release_drafts/

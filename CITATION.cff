@@ -26,8 +26,8 @@ keywords:
   - participation equity
   - retrieval-augmented generation
   - LLM-as-judge
-version: "1.0.0"
-date-released: "2026-12-15"
+version: "3.0.0"
+date-released: "2026-12-25"
 # Mixed licensing: software is MIT; paper, generated data, and artifacts are
 # CC-BY-4.0; the MathDial test split remains under upstream CC BY 4.0.
 # See LICENSE and DATA_PROVENANCE.md.

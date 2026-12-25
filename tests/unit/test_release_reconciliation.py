@@ -17,8 +17,8 @@ def test_citation_cff_has_public_identity_and_no_placeholders() -> None:
         assert placeholder not in text
     cff = yaml.safe_load(text)
     assert cff["cff-version"] == "1.2.0"
-    assert cff["version"] == "1.0.0"
-    assert cff["date-released"] == "2026-12-15"
+    assert cff["version"] == "3.0.0"
+    assert cff["date-released"] == "2026-12-25"
     assert cff["license"] == "MIT"
     author = cff["authors"][0]
     assert author["family-names"] == "Abdelaziz"
@@ -63,8 +63,8 @@ def test_codemeta_is_public_valid_and_placeholder_free() -> None:
         assert placeholder not in text
     meta = json.loads(text)
     assert meta["@type"] == "SoftwareSourceCode"
-    assert meta["version"] == "1.0.0"
-    assert meta["datePublished"] == "2026-12-15"
+    assert meta["version"] == "3.0.0"
+    assert meta["datePublished"] == "2026-12-25"
     assert "https://spdx.org/licenses/MIT.html" in meta["license"]
     assert "https://creativecommons.org/licenses/by/4.0/" in meta["license"]
     author = meta["author"][0]
