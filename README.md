@@ -15,8 +15,8 @@ evaluation/statistics outputs, and the AMX-FL 2.0 framework (`src/amxfl/`).
 **Author:** Mohamed Ibrahim Abdelaziz (Independent Researcher) —
 ORCID [0009-0008-9652-2159](https://orcid.org/0009-0008-9652-2159).
 Public citation metadata is in `CITATION.cff` and `codemeta.json`. The public
-source repository is on GitHub; a DOI will be added after Zenodo confirms the
-archived version.
+source repository is [GitHub](https://github.com/Mohamed2Elsherbiny/AMX-FL);
+a DOI will be added after Zenodo confirms the archived version.
 
 ---
 

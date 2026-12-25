@@ -3,9 +3,9 @@
   "@type": "SoftwareSourceCode",
   "name": "AMX-FL / RAR: Reproducibility package for Designing an Agentic Moderator for Immersive Flipped Learning",
   "description": "Reproducibility package for the RAR (Retrieve-Augmented Reflection) moderator manuscript: manuscript source and PDF, frozen v1 evaluation evidence, deterministic versioned v2 evaluation/statistics pipeline, AMX-FL 2.0 policy-governed orchestration framework, learner-data governance services, transport-agnostic WebXR gateway adapter, legacy reference prototype, and provenance/tests.",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "datePublished": "2026-12-25",
-  "codeRepository": "https://github.com/Mohamed2Elsherbiny/VRChat-main",
+  "codeRepository": "https://github.com/Mohamed2Elsherbiny/AMX-FL",
   "license": [
     "https://spdx.org/licenses/MIT.html",
     "https://creativecommons.org/licenses/by/4.0/"

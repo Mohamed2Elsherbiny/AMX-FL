@@ -17,7 +17,7 @@ def test_citation_cff_has_public_identity_and_no_placeholders() -> None:
         assert placeholder not in text
     cff = yaml.safe_load(text)
     assert cff["cff-version"] == "1.2.0"
-    assert cff["version"] == "3.0.1"
+    assert cff["version"] == "3.0.2"
     assert cff["date-released"] == "2026-12-25"
     assert cff["license"] == "MIT"
     author = cff["authors"][0]
@@ -30,7 +30,7 @@ def test_citation_cff_has_public_identity_and_no_placeholders() -> None:
     assert preferred["type"] == "article"
     assert preferred["authors"][0]["family-names"] == "Abdelaziz"
     assert "doi" not in cff
-    assert cff["repository-code"] == "https://github.com/Mohamed2Elsherbiny/VRChat-main"
+    assert cff["repository-code"] == "https://github.com/Mohamed2Elsherbiny/AMX-FL"
 
 
 def test_manuscript_uses_publisher_neutral_latex_class() -> None:
@@ -71,7 +71,7 @@ def test_codemeta_is_public_valid_and_placeholder_free() -> None:
         assert placeholder not in text
     meta = json.loads(text)
     assert meta["@type"] == "SoftwareSourceCode"
-    assert meta["version"] == "3.0.1"
+    assert meta["version"] == "3.0.2"
     assert meta["datePublished"] == "2026-12-25"
     assert "https://spdx.org/licenses/MIT.html" in meta["license"]
     assert "https://creativecommons.org/licenses/by/4.0/" in meta["license"]
@@ -83,7 +83,7 @@ def test_codemeta_is_public_valid_and_placeholder_free() -> None:
     assert meta["referencePublication"]["creativeWorkStatus"].startswith(
         "manuscript"
     )
-    assert meta["codeRepository"] == "https://github.com/Mohamed2Elsherbiny/VRChat-main"
+    assert meta["codeRepository"] == "https://github.com/Mohamed2Elsherbiny/AMX-FL"
     assert "identifier" not in meta
 
 
