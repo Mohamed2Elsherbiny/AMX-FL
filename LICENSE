@@ -54,7 +54,3 @@ https://creativecommons.org/licenses/by/4.0/legalcode
   description of changes.
 - The MRBench evaluation taxonomy and DAMR metric are due to Maurya et al.
   (2025), used for evaluation only; no MRBench source data are redistributed.
-- paper/svjour3.cls, paper/spbasic.bst, and paper/svglov3.clo are Springer
-  journal-template files distributed for manuscript preparation. They remain
-  subject to Springer's terms and are not relicensed under MIT or CC-BY-4.0.
-  Confirm redistribution terms with the publisher before public archival.

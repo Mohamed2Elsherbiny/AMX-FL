@@ -14,9 +14,9 @@ evaluation/statistics outputs, and the AMX-FL 2.0 framework (`src/amxfl/`).
 
 **Author:** Mohamed Ibrahim Abdelaziz (Independent Researcher) —
 ORCID [0009-0008-9652-2159](https://orcid.org/0009-0008-9652-2159).
-Public citation metadata is in `CITATION.cff` and `codemeta.json`. No DOI or
-permanent repository URL is asserted yet; add both only when the public archive
-is created.
+Public citation metadata is in `CITATION.cff` and `codemeta.json`. The public
+source repository is on GitHub; a DOI will be added after Zenodo confirms the
+archived version.
 
 ---
 
@@ -54,7 +54,7 @@ is created.
 ├── benchmarks/v2/             # deterministic corrected versioned analyses (M4, preserved)
 ├── benchmarks/v3/             # deterministic v3 analyses with re-judged missing labels
 ├── legacy/                    # FROZEN original scripts, VR chatroom PoC, requirements
-├── paper/                     # LaTeX manuscript (Springer svjour3)
+├── paper/                     # LaTeX manuscript (standard article class)
 ├── release_drafts/            # unapplied superseded release drafts (internal only)
 └── PUBLICATION_*              # internal audit/prompt working documents
 ```
@@ -327,8 +327,10 @@ method, stale artifact 14) are documented in `benchmarks/v1/README.md`.
 
 ## Building the paper
 
-Requires a LaTeX distribution (TeX Live / MiKTeX). The Springer `svjour3` class
-files are bundled in `paper/`.
+Requires a LaTeX distribution (TeX Live / MiKTeX) with natbib, TikZ, and
+PGFPlots. The manuscript uses the standard publisher-neutral LaTeX `article`
+class and the natbib `plainnat` bibliography style; it is not formatted for a
+specific journal or conference.
 
 ```bash
 cd paper
@@ -349,8 +351,4 @@ pdflatex manuscript.tex
   with attribution; derived sample records retain those terms. See
   `DATA_PROVENANCE.md` for attribution, changes, and third-party notices.
 - **MRBench taxonomy** is due to Maurya et al. (2025), used for evaluation only.
-- **Springer template files** (`paper/svjour3.cls`, `spbasic.bst`, `svglov3.clo`)
-  remain subject to Springer's terms; confirm redistribution terms before public
-  archival.
-
 No API keys, `.env` files, or learner secrets are part of this repository.

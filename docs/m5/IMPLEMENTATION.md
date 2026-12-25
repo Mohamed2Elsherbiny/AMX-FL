@@ -93,6 +93,14 @@ Default retention/consent TTL is 30 days and is configurable via policy.
 
 - `python -m compileall -q src tests` passed.
 - Full real `pytest` suite via `.venv/bin/pytest -q`: **133 passed, 0 failed** (including v3 re-judge tests).
+
+## Publication format update (2026-12-25)
+
+The manuscript now uses the standard LaTeX `article` class with natbib and
+`plainnat`, and no longer targets a named journal. The Springer class, layout,
+and bibliography files were removed; their redistribution caveat no longer
+applies. The current release metadata and PDF are maintained at the repository
+root and under `paper/`.
 - Added M5 tests: `tests/unit/test_governance.py`,
   `tests/integration/test_webxr_m5.py`, and
   `tests/unit/test_release_reconciliation.py`.

@@ -17,7 +17,7 @@ def test_citation_cff_has_public_identity_and_no_placeholders() -> None:
         assert placeholder not in text
     cff = yaml.safe_load(text)
     assert cff["cff-version"] == "1.2.0"
-    assert cff["version"] == "3.0.0"
+    assert cff["version"] == "3.0.1"
     assert cff["date-released"] == "2026-12-25"
     assert cff["license"] == "MIT"
     author = cff["authors"][0]
@@ -30,7 +30,18 @@ def test_citation_cff_has_public_identity_and_no_placeholders() -> None:
     assert preferred["type"] == "article"
     assert preferred["authors"][0]["family-names"] == "Abdelaziz"
     assert "doi" not in cff
-    assert "repository-code" not in cff
+    assert cff["repository-code"] == "https://github.com/Mohamed2Elsherbiny/VRChat-main"
+
+
+def test_manuscript_uses_publisher_neutral_latex_class() -> None:
+    manuscript = (REPO_ROOT / "paper" / "manuscript.tex").read_text(
+        encoding="utf-8"
+    )
+    assert r"\documentclass[11pt]{article}" in manuscript
+    assert r"\bibliographystyle{plainnat}" in manuscript
+    assert r"\journalname" not in manuscript
+    assert "svjour3" not in manuscript
+    assert "ETR&D" not in manuscript
 
 
 def test_license_and_provenance_reconcile_identity_and_mixed_licensing() -> None:
@@ -42,15 +53,12 @@ def test_license_and_provenance_reconcile_identity_and_mixed_licensing() -> None
     assert "CC-BY-4.0" in license_text
     assert "creativecommons.org/licenses/by/4.0/legalcode" in license_text
     assert "https://github.com/eth-nlped/mathdial" in license_text
-    assert "Springer" in license_text
-    assert "svjour3.cls" in license_text
 
     provenance = (REPO_ROOT / "DATA_PROVENANCE.md").read_text(encoding="utf-8")
     assert "Macina" in provenance
     assert "https://github.com/eth-nlped/mathdial" in provenance
     assert "CC BY 4.0" in provenance
     assert "Maurya" in provenance
-    assert "Springer" in provenance
     assert "benchmarks/v2" in provenance
     assert "synthetic" in provenance.lower()
     assert "stipulated" in provenance.lower()
@@ -63,7 +71,7 @@ def test_codemeta_is_public_valid_and_placeholder_free() -> None:
         assert placeholder not in text
     meta = json.loads(text)
     assert meta["@type"] == "SoftwareSourceCode"
-    assert meta["version"] == "3.0.0"
+    assert meta["version"] == "3.0.1"
     assert meta["datePublished"] == "2026-12-25"
     assert "https://spdx.org/licenses/MIT.html" in meta["license"]
     assert "https://creativecommons.org/licenses/by/4.0/" in meta["license"]
@@ -75,16 +83,20 @@ def test_codemeta_is_public_valid_and_placeholder_free() -> None:
     assert meta["referencePublication"]["creativeWorkStatus"].startswith(
         "manuscript"
     )
-    assert "codeRepository" not in meta
+    assert meta["codeRepository"] == "https://github.com/Mohamed2Elsherbiny/VRChat-main"
     assert "identifier" not in meta
 
 
 def test_readme_matches_v2_results_and_public_release_status() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    normalized_readme = " ".join(readme.split())
     assert "Anonymized for review" not in readme
     assert "under review" not in readme
     assert "Mohamed Ibrahim Abdelaziz" in readme
     assert "Independent Researcher" in readme
+    assert "`article`" in normalized_readme
+    assert "not formatted for a" in normalized_readme
+    assert "specific journal or conference" in normalized_readme
     for stale in ("9.8%", "85.4%", "79.6%", "κ = 0.49"):
         assert stale not in readme
     for expected in (

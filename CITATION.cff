@@ -26,14 +26,14 @@ keywords:
   - participation equity
   - retrieval-augmented generation
   - LLM-as-judge
-version: "3.0.0"
+version: "3.0.1"
 date-released: "2026-12-25"
 # Mixed licensing: software is MIT; paper, generated data, and artifacts are
 # CC-BY-4.0; the MathDial test split remains under upstream CC BY 4.0.
 # See LICENSE and DATA_PROVENANCE.md.
 license: MIT
-# No repository URL or DOI is asserted until the author creates the public
-# archive and mints identifiers; add them at release time, never as placeholders.
+repository-code: "https://github.com/Mohamed2Elsherbiny/VRChat-main"
+# Add the DOI only after Zenodo confirms the archived version and identifier.
 preferred-citation:
   type: article
   title: >-

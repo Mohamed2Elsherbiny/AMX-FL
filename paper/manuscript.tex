@@ -1,36 +1,31 @@
-%% Working manuscript for independent publication/preprint submission.
-%% Prepared with the Springer svjour3 journal template.
-%% Target journal: Educational Technology Research and Development (ETR&D),
-%%                  Development section (design/development of learning systems).
-%% Class option "smallextended" is the standard ETR&D/Springer layout.
-%% Citation style: natbib author-year with spbasic.bst (Springer basic).
+%% Working manuscript using the standard publisher-neutral LaTeX article class.
+%% Citation style: natbib author-year with plainnat.
 
-\documentclass[smallextended,natbib]{svjour3}
+\documentclass[11pt]{article}
 
 % --- PACKAGES ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsfonts}
+\usepackage[margin=1in]{geometry}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{booktabs}
 \usepackage{multirow}
+\usepackage[authoryear,round]{natbib}
 \usepackage{url}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,shadows.blur,fit,calc,shapes.geometric,positioning,patterns}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 
-% svjour3 loads natbib; hyperref last with plain (non-colored) links.
+% Keep hyperref after citation and graphics packages.
 \usepackage[colorlinks=false,pdfborder={0 0 0}]{hyperref}
 \hypersetup{
     pdftitle={Designing an Agentic Moderator for Immersive Flipped Learning: The RAR Architecture},
     pdfauthor={Mohamed Ibrahim Abdelaziz},
     pdfkeywords={agentic artificial intelligence, immersive learning, RAR architecture},
 }
-
-% Springer smallextended uses \spnewtheorem, but we only need running text.
-\journalname{Educational Technology Research and Development}
 
 % --- TikZ styles ---
 \tikzset{
@@ -45,17 +40,11 @@
 
 \title{Designing an Agentic Moderator for Immersive Flipped Learning: The Retrieve-Augmented Reflection (RAR) Architecture}
 
-% Springer author/affiliation block.
-\author{Mohamed Ibrahim Abdelaziz}
-
-\institute{
-  Mohamed Ibrahim Abdelaziz \at
-  Independent Researcher \\
-  \email{melsherbiny0924@gmail.com} \\
-  ORCID: 0009-0008-9652-2159
-}
-
-\date{Received: DD Month YYYY / Accepted: DD Month YYYY}
+\author{Mohamed Ibrahim Abdelaziz\\
+  \small Independent Researcher\\
+  \small\texttt{melsherbiny0924@gmail.com}\\
+  \small ORCID: 0009-0008-9652-2159}
+\date{}
 
 \maketitle
 
@@ -87,11 +76,11 @@ mode on which strong LLM tutors most often fail. A group-equity stress-test on
 synthetic multi-party discussions shows that RAR's equity mechanism raises
 token-weighted participation entropy. A controlled study for group-level
 validation with human participants in virtual reality is specified.
-\keywords{Agentic artificial intelligence \and Agent architecture \and
-Collaborative learning \and Design patterns \and Extended reality \and
-Flipped classroom \and Learning analytics \and Participation equity \and
-Pedagogical agents \and Retrieval-augmented generation \and Virtual reality}
 \end{abstract}
+\noindent\textbf{Keywords:} Agentic artificial intelligence; agent architecture;
+collaborative learning; design patterns; extended reality; flipped classroom;
+learning analytics; participation equity; pedagogical agents;
+retrieval-augmented generation; virtual reality.
 
 % ====================================================================
 \section{Introduction}
@@ -868,7 +857,7 @@ A permanent Zenodo DOI and version-specific archive will be assigned at public
 release. The MathDial corpus is publicly available from its original authors
 \citep{macina2023mathdial} under CC BY 4.0.
 
-\bibliographystyle{spbasic}
+\bibliographystyle{plainnat}
 \bibliography{references}
 
 \end{document}

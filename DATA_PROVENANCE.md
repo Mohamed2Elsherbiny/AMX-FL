@@ -43,13 +43,6 @@ Unless otherwise noted, the following are released by Mohamed Ibrahim Abdelaziz
   pedagogical ability assessment of LLM-powered AI tutors" (NAACL 2025). They are
   used here for evaluation only; no MRBench source data are redistributed.
 
-### Springer template files
-
-- `paper/svjour3.cls`, `paper/spbasic.bst`, and `paper/svglov3.clo` are Springer
-  journal-template files distributed for manuscript preparation; they remain
-  subject to Springer's terms and are not relicensed under MIT or CC-BY-4.0.
-  Confirm redistribution terms before public archival.
-
 ## Generated responses and model outputs
 
 `benchmarks/v1/responses/benchmark_responses.json`, the derived v2 normalized
