@@ -1,0 +1,27 @@
+{
+  "title": "Designing an Agentic Moderator for Immersive Flipped Learning: The Retrieve-Augmented Reflection (RAR) Architecture",
+  "description": "A design and systems contribution presenting the AI-Moderated Extended-Reality Flipped Learning (AMX-FL) system and its Agentic Retrieve-Augmented Reflection (RAR) moderator: a domain-specialized composition of plan-and-execute, retrieval-augmented generation, and Reflexion-style self-critique for real-time pedagogical moderation. Evaluated with an MRBench/MathDial unit benchmark and a synthetic multi-party group-equity stress-test, with versioned v2/v3 evaluation statistics, a re-judged missing-label supplement, and sensitivity analyses. The repository also includes the AMX-FL 3.0 policy-governed coordination runtime and offline P5 experiment harness.",
+  "creators": [
+    {
+      "name": "Abdelaziz, Mohamed Ibrahim",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0008-9652-2159"
+    }
+  ],
+  "keywords": [
+    "agentic artificial intelligence",
+    "agent architecture",
+    "collaborative learning",
+    "flipped classroom",
+    "virtual reality",
+    "participation equity",
+    "retrieval-augmented generation",
+    "LLM-as-judge"
+  ],
+  "version": "3.1.0",
+  "publication_date": "2026-12-27",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "notes": "<p>This archive contains components under different licenses:</p><ul><li>Source code: MIT License.</li><li>Paper, documentation, generated data, results, and artifacts: Creative Commons Attribution 4.0 International (CC BY 4.0).</li><li>MathDial material: third-party content that remains under its upstream CC BY 4.0 license (<a href=\"https://github.com/eth-nlped/mathdial\">https://github.com/eth-nlped/mathdial</a>); it is not relicensed by this project.</li></ul><p>See the <code>LICENSE</code> file in the archive for details.</p>"
+}

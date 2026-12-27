@@ -89,6 +89,18 @@ def test_codemeta_is_public_valid_and_placeholder_free() -> None:
     assert "identifier" not in meta
     assert "10.5281/zenodo." not in text
 
+    zenodo_text = (REPO_ROOT / ".zenodo.json").read_text(encoding="utf-8")
+    for placeholder in ("REPLACE", "YYYY", "10.xxxx", "under review"):
+        assert placeholder not in zenodo_text
+    zenodo = json.loads(zenodo_text)
+    assert zenodo["version"] == "3.1.0"
+    assert zenodo["publication_date"] == "2026-12-27"
+    assert zenodo["license"] == "MIT"
+    assert zenodo["creators"][0]["name"] == "Abdelaziz, Mohamed Ibrahim"
+    assert zenodo["creators"][0]["orcid"] == "0009-0008-9652-2159"
+    assert "CC BY 4.0" in zenodo["notes"]
+    assert "10.5281/zenodo." not in zenodo_text
+
 
 def test_readme_matches_v2_results_and_public_release_status() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")

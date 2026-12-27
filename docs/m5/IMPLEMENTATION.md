@@ -71,6 +71,10 @@ Default retention/consent TTL is 30 days and is configurable via policy.
   license identifiers, no anonymous placeholder, and preferred-citation without
   "under review". No Zenodo DOI is asserted for this reviewed release; a new
   version DOI will be minted when it is archived.
+- `.zenodo.json`: Zenodo GitHub-release metadata (because Zenodo's GitHub
+  integration accepts a scalar license field, this sets `MIT` for the software
+  record while documenting the paper/data/artifact CC-BY-4.0 terms in the
+  description notes; `CITATION.cff` retains the full dual-license array).
 - `LICENSE`: public copyright holder, MIT for software, CC-BY-4.0 for paper,
   documentation, generated data, results, and artifacts with legal-code pointer,
   explicit MathDial upstream CC BY 4.0 attribution, and MRBench taxonomy notice.

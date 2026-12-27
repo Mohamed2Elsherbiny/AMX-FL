@@ -15,7 +15,8 @@ framework (`src/amxfl/`, package version 3.0.0).
 
 **Author:** Mohamed Ibrahim Abdelaziz (Independent Researcher) —
 ORCID [0009-0008-9652-2159](https://orcid.org/0009-0008-9652-2159).
-Public citation metadata is in `CITATION.cff` and `codemeta.json`. The public
+Public citation metadata is in `CITATION.cff` and `codemeta.json`; Zenodo
+release metadata is in `.zenodo.json`. The public
 source repository is [GitHub](https://github.com/Mohamed2Elsherbiny/AMX-FL).
 A Zenodo archive DOI will be minted for the reviewed release when it is
 published; earlier version-specific DOIs are not reused for this revision, so
@@ -39,6 +40,7 @@ this citation with the minted version DOI once it is published.
 ├── LICENSE                    # MIT (software) / CC-BY-4.0 (paper, data, artifacts)
 ├── CITATION.cff               # machine-readable citation metadata
 ├── codemeta.json              # CodeMeta software metadata
+├── .zenodo.json               # Zenodo GitHub-release metadata
 ├── DATA_PROVENANCE.md         # dataset/model provenance and third-party attribution
 ├── pyproject.toml             # AMX-FL 3.0 package metadata
 │
