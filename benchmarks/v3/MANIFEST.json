@@ -1,0 +1,47 @@
+{
+  "analysis_version": "3.0.0",
+  "generated_files": {
+    "README.md": "53a7a0a4356aaf122f16206a30bc82fb385e01bf9c42479644d8691e41021450",
+    "artifacts/14-benchmark-results-v3.md": "a55303644145da35f3a0fb313dbce1405df9e92f42490f8832f1543c0f76e2bf",
+    "artifacts/15-statistics-v3.md": "a324710c860b4bf9c1896c20ac8b52c0d980024ab9ce12c2e770c2e00810d6a2",
+    "artifacts/16-multiparty-equity-v3.md": "9a859036c638b0194b95ca24b3158d4ec635b0bc9af17d25a9ffbc497f505af1",
+    "artifacts/17-latency-v3.md": "bc703dab55896a1e64fa2b17e8acb1adefafc5f137c13e19c8c711bb3df22167",
+    "datasets/mrbench_sample_v3.json": "7962c1928bdcb29fc9ecaf612e96fe9acc748b1fa8f07cd4d68c174f673f7070",
+    "rejudge/PROVENANCE.md": "2bebe71dc86fcd7a38412980ab461ae5552d968fef4d7c31f83c0ea0ffe0b20a",
+    "rejudge/raw_judge_responses_v3.json": "16c919e6922a192ab1dce723c85b3942273eabd1bdc310b8e517ccec74cab111",
+    "responses/benchmark_responses_v3.json": "be548aa83400f6ab6945e0787868cf2255516030d2d0af113daa00c275c62a3a",
+    "results/equity_stress_summary_v3.json": "33e76b771454db321cdaef9703139f3425e7d5af07db82b43c20f3b1a02c00d5",
+    "results/latency_summary_v3.json": "c82397f35128cf19022a94dcb783aab63c8247d7346ada55a9aaa77ac289dcd8",
+    "results/stats_summary_v3.json": "d83e64978c9db868eeea0a47cfebcbdeb22e70f0c5825d3c4315b1a50c41dfce"
+  },
+  "metric_versions": {
+    "equity_token_metric": "equity_token_metric@2.0.0",
+    "equity_turn_metric": "equity_metric@2.0.0"
+  },
+  "rejudge_supplement": {
+    "file": "benchmarks/v3/rejudge/raw_judge_responses_v3.json",
+    "judge_models": [
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b"
+    ],
+    "n_calls": 3,
+    "n_label_cells_filled": 24,
+    "sha256": "16c919e6922a192ab1dce723c85b3942273eabd1bdc310b8e517ccec74cab111",
+    "source_record_indices": [
+      24,
+      41
+    ],
+    "version": "3.0.0"
+  },
+  "schema_version": "3.0.0",
+  "source_files_sha256": {
+    "benchmarks/v1/SHA256SUMS": "a45c1f4acf49c69c4467c52fc434fbbc41abb89af54abee305fb81837fdae27b",
+    "benchmarks/v1/datasets/mrbench_sample.json": "55cccd1d953fc16c9282141363db2a945b12236d442a88a2b5e468d5c02f1edb",
+    "benchmarks/v1/responses/benchmark_responses.json": "c7ff5c3e1dd37a4d962c87f49b9be4b05961762b28e29641dffe14f0b22355f5",
+    "benchmarks/v1/results/latency_results.json": "094da5c75921efa74d5931ebb737a1ce54a56be94881da9c2ed28f4a4be14945",
+    "benchmarks/v1/results/multiparty_results.json": "3f94e55f42250aaecb7af95a4177d05638d1e0234bfa4608347e1022a1736b14",
+    "benchmarks/v1/results/stats_summary.json": "7dfa439bfe73caa78f774a544b89ebbd7e2059aa360e328ff28f50a332779246",
+    "benchmarks/v3/rejudge/raw_judge_responses_v3.json": "16c919e6922a192ab1dce723c85b3942273eabd1bdc310b8e517ccec74cab111"
+  },
+  "source_snapshot": "benchmarks/v1"
+}

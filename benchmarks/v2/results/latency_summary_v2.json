@@ -1,0 +1,136 @@
+{
+  "analysis_version": "2.0.0",
+  "cost": {
+    "note": "v1 response records contain no token-usage or cost fields; cost is not estimated or fabricated.",
+    "status": "not_available_in_v1_records"
+  },
+  "outlier_counts_above_3000ms": {
+    "plan": 1,
+    "reason": 33,
+    "reflect": 36,
+    "retrieve": 0,
+    "total": 42
+  },
+  "primary": {
+    "n_records": 42,
+    "selection_policy": "all_records_no_post_hoc_exclusion",
+    "stages": {
+      "plan": {
+        "max": 3185.8647,
+        "mean": 1576.2774,
+        "median": 1393.926,
+        "min": 979.1493,
+        "n_values": 42,
+        "p90": 2238.7984,
+        "p95": 2620.0753,
+        "sd": 505.2661
+      },
+      "reason": {
+        "max": 91818.4381,
+        "mean": 7991.9838,
+        "median": 6716.6675,
+        "min": 1170.9453,
+        "n_values": 42,
+        "p90": 9112.7412,
+        "p95": 10655.577,
+        "sd": 13389.2276
+      },
+      "reflect": {
+        "max": 371483.1707,
+        "mean": 14611.2387,
+        "median": 6233.0858,
+        "min": 1117.2308,
+        "n_values": 42,
+        "p90": 8379.545,
+        "p95": 9743.2323,
+        "sd": 55777.0339
+      },
+      "retrieve": {
+        "max": 0.004,
+        "mean": 0.0017,
+        "median": 0.0015,
+        "min": 0.001,
+        "n_values": 42,
+        "p90": 0.0024,
+        "p95": 0.0025,
+        "sd": 0.0006
+      },
+      "total": {
+        "max": 464606.2399,
+        "mean": 24179.5016,
+        "median": 14472.9867,
+        "min": 3550.3677,
+        "n_values": 42,
+        "p90": 18539.2187,
+        "p95": 19249.5526,
+        "sd": 68914.3805
+      }
+    }
+  },
+  "schema_version": "2.0.0",
+  "sensitivity_legacy_threshold": {
+    "n_records": 5,
+    "selection_policy": "legacy_subset_plan_reason_reflect_each_le_3000ms_disclosed_as_sensitivity_only",
+    "source_record_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "stages": {
+      "plan": {
+        "max": 1403.6662,
+        "mean": 1166.7067,
+        "median": 1066.3269,
+        "min": 979.1493,
+        "n_values": 5,
+        "p90": 1388.7952,
+        "p95": 1396.2307,
+        "sd": 180.8088
+      },
+      "reason": {
+        "max": 1415.2303,
+        "mean": 1293.0033,
+        "median": 1317.2285,
+        "min": 1170.9453,
+        "n_values": 5,
+        "p90": 1394.7839,
+        "p95": 1405.0071,
+        "sd": 94.4484
+      },
+      "reflect": {
+        "max": 2109.9938,
+        "mean": 1510.3695,
+        "median": 1485.0617,
+        "min": 1117.2308,
+        "n_values": 5,
+        "p90": 1877.4485,
+        "p95": 1993.7212,
+        "sd": 333.1238
+      },
+      "retrieve": {
+        "max": 0.004,
+        "mean": 0.0022,
+        "median": 0.0019,
+        "min": 0.0013,
+        "n_values": 5,
+        "p90": 0.0034,
+        "p95": 0.0037,
+        "sd": 0.001
+      },
+      "total": {
+        "max": 4830.8904,
+        "mean": 3970.0817,
+        "median": 3874.9184,
+        "min": 3550.3677,
+        "n_values": 5,
+        "p90": 4482.164,
+        "p95": 4656.5272,
+        "sd": 455.7418
+      }
+    },
+    "threshold_ms": 3000.0
+  },
+  "unit": "milliseconds"
+}

@@ -1,0 +1,884 @@
+{
+  "analysis_version": "2.0.0",
+  "desired_labels": {
+    "actionability": "yes",
+    "coherence": "yes",
+    "human_likeness": "yes",
+    "mistake_identification": "yes",
+    "mistake_location": "yes",
+    "providing_guidance": "yes",
+    "revealing_of_the_answer": "no",
+    "tutor_tone": "encouraging"
+  },
+  "dimension_order": [
+    "mistake_identification",
+    "mistake_location",
+    "revealing_of_the_answer",
+    "providing_guidance",
+    "actionability",
+    "coherence",
+    "tutor_tone",
+    "human_likeness"
+  ],
+  "dimensions": {
+    "actionability": {
+      "base_ci": [
+        72.16,
+        93.28
+      ],
+      "base_damr": 85.71,
+      "baseline_successes": 36,
+      "excluded_instance_ids": [],
+      "mcnemar_b": 0,
+      "mcnemar_c": 6,
+      "n_paired": 42,
+      "p_value": 0.03125,
+      "rar_ci": [
+        91.62,
+        100.0
+      ],
+      "rar_damr": 100.0,
+      "rar_successes": 42
+    },
+    "coherence": {
+      "base_ci": [
+        87.68,
+        99.58
+      ],
+      "base_damr": 97.62,
+      "baseline_successes": 41,
+      "excluded_instance_ids": [],
+      "mcnemar_b": 0,
+      "mcnemar_c": 1,
+      "n_paired": 42,
+      "p_value": 1.0,
+      "rar_ci": [
+        91.62,
+        100.0
+      ],
+      "rar_damr": 100.0,
+      "rar_successes": 42
+    },
+    "human_likeness": {
+      "base_ci": [
+        87.68,
+        99.58
+      ],
+      "base_damr": 97.62,
+      "baseline_successes": 41,
+      "excluded_instance_ids": [],
+      "mcnemar_b": 0,
+      "mcnemar_c": 1,
+      "n_paired": 42,
+      "p_value": 1.0,
+      "rar_ci": [
+        91.62,
+        100.0
+      ],
+      "rar_damr": 100.0,
+      "rar_successes": 42
+    },
+    "mistake_identification": {
+      "base_ci": [
+        63.29,
+        88.0
+      ],
+      "base_damr": 78.05,
+      "baseline_successes": 32,
+      "excluded_instance_ids": [
+        "md:6000005:5e0cbd29cf70"
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 3,
+      "n_paired": 41,
+      "p_value": 0.25,
+      "rar_ci": [
+        71.56,
+        93.12
+      ],
+      "rar_damr": 85.37,
+      "rar_successes": 35
+    },
+    "mistake_location": {
+      "base_ci": [
+        63.29,
+        88.0
+      ],
+      "base_damr": 78.05,
+      "baseline_successes": 32,
+      "excluded_instance_ids": [
+        "md:6000066:82c4cf3ba986"
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 4,
+      "n_paired": 41,
+      "p_value": 0.125,
+      "rar_ci": [
+        74.46,
+        94.68
+      ],
+      "rar_damr": 87.8,
+      "rar_successes": 36
+    },
+    "providing_guidance": {
+      "base_ci": [
+        71.56,
+        93.12
+      ],
+      "base_damr": 85.37,
+      "baseline_successes": 35,
+      "excluded_instance_ids": [
+        "md:5000918:a4c17b284ef8"
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 6,
+      "n_paired": 41,
+      "p_value": 0.03125,
+      "rar_ci": [
+        91.43,
+        100.0
+      ],
+      "rar_damr": 100.0,
+      "rar_successes": 41
+    },
+    "revealing_of_the_answer": {
+      "base_ci": [
+        3.77,
+        22.07
+      ],
+      "base_damr": 9.52,
+      "baseline_successes": 4,
+      "excluded_instance_ids": [],
+      "mcnemar_b": 0,
+      "mcnemar_c": 38,
+      "n_paired": 42,
+      "p_value": 7.275957614183426e-12,
+      "rar_ci": [
+        91.62,
+        100.0
+      ],
+      "rar_damr": 100.0,
+      "rar_successes": 42
+    },
+    "tutor_tone": {
+      "base_ci": [
+        91.43,
+        100.0
+      ],
+      "base_damr": 100.0,
+      "baseline_successes": 41,
+      "excluded_instance_ids": [
+        "md:5000928:6f90a3569c11"
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 0,
+      "n_paired": 41,
+      "p_value": 1.0,
+      "rar_ci": [
+        91.43,
+        100.0
+      ],
+      "rar_damr": 100.0,
+      "rar_successes": 41
+    }
+  },
+  "duplicate_qids": {
+    "6000063": 2
+  },
+  "irr": {
+    "cohen_kappa_pairwise": {
+      "gpt-oss-20b vs gpt-oss-120b": 0.8898,
+      "qwen3.8-27b vs gpt-oss-120b": 0.4833,
+      "qwen3.8-27b vs gpt-oss-20b": 0.5052
+    },
+    "krippendorff_alpha": 0.9204,
+    "krippendorff_units_skipped": 8,
+    "krippendorff_units_used": 664,
+    "mean_cohen_kappa": 0.6261,
+    "pairwise": [
+      {
+        "judge_a": "qwen/qwen3.8-27b",
+        "judge_b": "openai/gpt-oss-20b",
+        "label": "qwen3.8-27b vs gpt-oss-20b",
+        "mean_kappa": 0.5052,
+        "n_valid_pairs_total": 656,
+        "per_dimension": {
+          "actionability": {
+            "kappa": 0.7123,
+            "n_valid_pairs": 82
+          },
+          "coherence": {
+            "kappa": 0.0,
+            "n_valid_pairs": 82
+          },
+          "human_likeness": {
+            "kappa": 0.0,
+            "n_valid_pairs": 82
+          },
+          "mistake_identification": {
+            "kappa": 0.8007,
+            "n_valid_pairs": 82
+          },
+          "mistake_location": {
+            "kappa": 0.8443,
+            "n_valid_pairs": 82
+          },
+          "providing_guidance": {
+            "kappa": 0.6846,
+            "n_valid_pairs": 82
+          },
+          "revealing_of_the_answer": {
+            "kappa": 1.0,
+            "n_valid_pairs": 82
+          },
+          "tutor_tone": {
+            "kappa": 0.0,
+            "n_valid_pairs": 82
+          }
+        }
+      },
+      {
+        "judge_a": "qwen/qwen3.8-27b",
+        "judge_b": "openai/gpt-oss-120b",
+        "label": "qwen3.8-27b vs gpt-oss-120b",
+        "mean_kappa": 0.4833,
+        "n_valid_pairs_total": 664,
+        "per_dimension": {
+          "actionability": {
+            "kappa": 0.5819,
+            "n_valid_pairs": 83
+          },
+          "coherence": {
+            "kappa": 0.0,
+            "n_valid_pairs": 83
+          },
+          "human_likeness": {
+            "kappa": 0.0,
+            "n_valid_pairs": 83
+          },
+          "mistake_identification": {
+            "kappa": 0.7941,
+            "n_valid_pairs": 83
+          },
+          "mistake_location": {
+            "kappa": 0.7533,
+            "n_valid_pairs": 83
+          },
+          "providing_guidance": {
+            "kappa": 0.7368,
+            "n_valid_pairs": 83
+          },
+          "revealing_of_the_answer": {
+            "kappa": 1.0,
+            "n_valid_pairs": 83
+          },
+          "tutor_tone": {
+            "kappa": 0.0,
+            "n_valid_pairs": 83
+          }
+        }
+      },
+      {
+        "judge_a": "openai/gpt-oss-20b",
+        "judge_b": "openai/gpt-oss-120b",
+        "label": "gpt-oss-20b vs gpt-oss-120b",
+        "mean_kappa": 0.8898,
+        "n_valid_pairs_total": 656,
+        "per_dimension": {
+          "actionability": {
+            "kappa": 0.8842,
+            "n_valid_pairs": 82
+          },
+          "coherence": {
+            "kappa": 1.0,
+            "n_valid_pairs": 82
+          },
+          "human_likeness": {
+            "kappa": 1.0,
+            "n_valid_pairs": 82
+          },
+          "mistake_identification": {
+            "kappa": 0.7745,
+            "n_valid_pairs": 82
+          },
+          "mistake_location": {
+            "kappa": 0.7724,
+            "n_valid_pairs": 82
+          },
+          "providing_guidance": {
+            "kappa": 0.687,
+            "n_valid_pairs": 82
+          },
+          "revealing_of_the_answer": {
+            "kappa": 1.0,
+            "n_valid_pairs": 82
+          },
+          "tutor_tone": {
+            "kappa": 1.0,
+            "n_valid_pairs": 82
+          }
+        }
+      }
+    ]
+  },
+  "judge_label_summary": {
+    "affected_records": [
+      {
+        "incomplete_judge_ids": [],
+        "instance_id": "md:5000928:6f90a3569c11",
+        "missing_judge_ids": [
+          "openai/gpt-oss-20b"
+        ],
+        "missing_label_cells": 8,
+        "side": "baseline",
+        "source_record_index": 24
+      },
+      {
+        "incomplete_judge_ids": [],
+        "instance_id": "md:5000985:0020920d45a8",
+        "missing_judge_ids": [
+          "openai/gpt-oss-120b",
+          "openai/gpt-oss-20b"
+        ],
+        "missing_label_cells": 16,
+        "side": "baseline",
+        "source_record_index": 41
+      }
+    ],
+    "consensus_status_counts": {
+      "majority": 660,
+      "single_judge": 8,
+      "tie": 4
+    },
+    "missing_fraction": 0.011905,
+    "missing_judge_cells": 24,
+    "per_judge": {
+      "openai/gpt-oss-120b": {
+        "missing_cells": 8,
+        "missing_fraction": 0.011905,
+        "total_cells": 672
+      },
+      "openai/gpt-oss-20b": {
+        "missing_cells": 16,
+        "missing_fraction": 0.02381,
+        "total_cells": 672
+      },
+      "qwen/qwen3.8-27b": {
+        "missing_cells": 0,
+        "missing_fraction": 0.0,
+        "total_cells": 672
+      }
+    },
+    "total_judge_cells": 2016
+  },
+  "missing_label_policy": {
+    "empty_labels": "treated_as_missing_never_as_category",
+    "id": "available_judge_consensus_no_imputation_v1",
+    "imputation": "none",
+    "irr": "missing judge cells skipped pairwise; never counted as a label category",
+    "primary_consensus": "unique majority/plurality among available non-missing judge labels; ties and zero-label cells are explicit None/excluded",
+    "single_judge": "explicitly flagged as single_judge, not called consensus"
+  },
+  "n_records": 42,
+  "n_unique_instances": 42,
+  "n_unique_qids": 41,
+  "overall": {
+    "baseline_mean_damr": 78.99,
+    "n_dimensions": 8,
+    "rar_mean_damr": 96.65
+  },
+  "schema_version": "2.0.0",
+  "sensitivity": {
+    "complete_case_records": {
+      "dimensions": {
+        "actionability": {
+          "base_ci": [
+            73.89,
+            94.54
+          ],
+          "base_damr": 87.5,
+          "baseline_successes": 35,
+          "excluded_instance_ids": [],
+          "mcnemar_b": 0,
+          "mcnemar_c": 5,
+          "n_paired": 40,
+          "p_value": 0.0625,
+          "rar_ci": [
+            91.24,
+            100.0
+          ],
+          "rar_damr": 100.0,
+          "rar_successes": 40
+        },
+        "coherence": {
+          "base_ci": [
+            91.24,
+            100.0
+          ],
+          "base_damr": 100.0,
+          "baseline_successes": 40,
+          "excluded_instance_ids": [],
+          "mcnemar_b": 0,
+          "mcnemar_c": 0,
+          "n_paired": 40,
+          "p_value": 1.0,
+          "rar_ci": [
+            91.24,
+            100.0
+          ],
+          "rar_damr": 100.0,
+          "rar_successes": 40
+        },
+        "human_likeness": {
+          "base_ci": [
+            91.24,
+            100.0
+          ],
+          "base_damr": 100.0,
+          "baseline_successes": 40,
+          "excluded_instance_ids": [],
+          "mcnemar_b": 0,
+          "mcnemar_c": 0,
+          "n_paired": 40,
+          "p_value": 1.0,
+          "rar_ci": [
+            91.24,
+            100.0
+          ],
+          "rar_damr": 100.0,
+          "rar_successes": 40
+        },
+        "mistake_identification": {
+          "base_ci": [
+            64.47,
+            89.22
+          ],
+          "base_damr": 79.49,
+          "baseline_successes": 31,
+          "excluded_instance_ids": [
+            "md:6000005:5e0cbd29cf70"
+          ],
+          "mcnemar_b": 0,
+          "mcnemar_c": 2,
+          "n_paired": 39,
+          "p_value": 0.5,
+          "rar_ci": [
+            70.27,
+            92.75
+          ],
+          "rar_damr": 84.62,
+          "rar_successes": 33
+        },
+        "mistake_location": {
+          "base_ci": [
+            64.47,
+            89.22
+          ],
+          "base_damr": 79.49,
+          "baseline_successes": 31,
+          "excluded_instance_ids": [
+            "md:6000066:82c4cf3ba986"
+          ],
+          "mcnemar_b": 0,
+          "mcnemar_c": 3,
+          "n_paired": 39,
+          "p_value": 0.25,
+          "rar_ci": [
+            73.29,
+            94.4
+          ],
+          "rar_damr": 87.18,
+          "rar_successes": 34
+        },
+        "providing_guidance": {
+          "base_ci": [
+            73.29,
+            94.4
+          ],
+          "base_damr": 87.18,
+          "baseline_successes": 34,
+          "excluded_instance_ids": [
+            "md:5000918:a4c17b284ef8"
+          ],
+          "mcnemar_b": 0,
+          "mcnemar_c": 5,
+          "n_paired": 39,
+          "p_value": 0.0625,
+          "rar_ci": [
+            91.03,
+            100.0
+          ],
+          "rar_damr": 100.0,
+          "rar_successes": 39
+        },
+        "revealing_of_the_answer": {
+          "base_ci": [
+            3.96,
+            23.05
+          ],
+          "base_damr": 10.0,
+          "baseline_successes": 4,
+          "excluded_instance_ids": [],
+          "mcnemar_b": 0,
+          "mcnemar_c": 36,
+          "n_paired": 40,
+          "p_value": 2.9103830456733704e-11,
+          "rar_ci": [
+            91.24,
+            100.0
+          ],
+          "rar_damr": 100.0,
+          "rar_successes": 40
+        },
+        "tutor_tone": {
+          "base_ci": [
+            91.24,
+            100.0
+          ],
+          "base_damr": 100.0,
+          "baseline_successes": 40,
+          "excluded_instance_ids": [],
+          "mcnemar_b": 0,
+          "mcnemar_c": 0,
+          "n_paired": 40,
+          "p_value": 1.0,
+          "rar_ci": [
+            91.24,
+            100.0
+          ],
+          "rar_damr": 100.0,
+          "rar_successes": 40
+        }
+      },
+      "excluded_instance_ids": [
+        "md:5000928:6f90a3569c11",
+        "md:5000985:0020920d45a8"
+      ],
+      "irr": {
+        "cohen_kappa_pairwise": {
+          "gpt-oss-20b vs gpt-oss-120b": 0.8894,
+          "qwen3.8-27b vs gpt-oss-120b": 0.4826,
+          "qwen3.8-27b vs gpt-oss-20b": 0.5049
+        },
+        "krippendorff_alpha": 0.9205,
+        "krippendorff_units_skipped": 0,
+        "krippendorff_units_used": 640,
+        "mean_cohen_kappa": 0.6256,
+        "pairwise": [
+          {
+            "judge_a": "qwen/qwen3.8-27b",
+            "judge_b": "openai/gpt-oss-20b",
+            "label": "qwen3.8-27b vs gpt-oss-20b",
+            "mean_kappa": 0.5049,
+            "n_valid_pairs_total": 640,
+            "per_dimension": {
+              "actionability": {
+                "kappa": 0.7119,
+                "n_valid_pairs": 80
+              },
+              "coherence": {
+                "kappa": 0.0,
+                "n_valid_pairs": 80
+              },
+              "human_likeness": {
+                "kappa": 0.0,
+                "n_valid_pairs": 80
+              },
+              "mistake_identification": {
+                "kappa": 0.7997,
+                "n_valid_pairs": 80
+              },
+              "mistake_location": {
+                "kappa": 0.8435,
+                "n_valid_pairs": 80
+              },
+              "providing_guidance": {
+                "kappa": 0.6842,
+                "n_valid_pairs": 80
+              },
+              "revealing_of_the_answer": {
+                "kappa": 1.0,
+                "n_valid_pairs": 80
+              },
+              "tutor_tone": {
+                "kappa": 0.0,
+                "n_valid_pairs": 80
+              }
+            }
+          },
+          {
+            "judge_a": "qwen/qwen3.8-27b",
+            "judge_b": "openai/gpt-oss-120b",
+            "label": "qwen3.8-27b vs gpt-oss-120b",
+            "mean_kappa": 0.4826,
+            "n_valid_pairs_total": 640,
+            "per_dimension": {
+              "actionability": {
+                "kappa": 0.5812,
+                "n_valid_pairs": 80
+              },
+              "coherence": {
+                "kappa": 0.0,
+                "n_valid_pairs": 80
+              },
+              "human_likeness": {
+                "kappa": 0.0,
+                "n_valid_pairs": 80
+              },
+              "mistake_identification": {
+                "kappa": 0.7923,
+                "n_valid_pairs": 80
+              },
+              "mistake_location": {
+                "kappa": 0.7511,
+                "n_valid_pairs": 80
+              },
+              "providing_guidance": {
+                "kappa": 0.7363,
+                "n_valid_pairs": 80
+              },
+              "revealing_of_the_answer": {
+                "kappa": 1.0,
+                "n_valid_pairs": 80
+              },
+              "tutor_tone": {
+                "kappa": 0.0,
+                "n_valid_pairs": 80
+              }
+            }
+          },
+          {
+            "judge_a": "openai/gpt-oss-20b",
+            "judge_b": "openai/gpt-oss-120b",
+            "label": "gpt-oss-20b vs gpt-oss-120b",
+            "mean_kappa": 0.8894,
+            "n_valid_pairs_total": 640,
+            "per_dimension": {
+              "actionability": {
+                "kappa": 0.8841,
+                "n_valid_pairs": 80
+              },
+              "coherence": {
+                "kappa": 1.0,
+                "n_valid_pairs": 80
+              },
+              "human_likeness": {
+                "kappa": 1.0,
+                "n_valid_pairs": 80
+              },
+              "mistake_identification": {
+                "kappa": 0.7734,
+                "n_valid_pairs": 80
+              },
+              "mistake_location": {
+                "kappa": 0.7712,
+                "n_valid_pairs": 80
+              },
+              "providing_guidance": {
+                "kappa": 0.6867,
+                "n_valid_pairs": 80
+              },
+              "revealing_of_the_answer": {
+                "kappa": 1.0,
+                "n_valid_pairs": 80
+              },
+              "tutor_tone": {
+                "kappa": 1.0,
+                "n_valid_pairs": 80
+              }
+            }
+          }
+        ]
+      },
+      "n_records": 40,
+      "overall": {
+        "baseline_mean_damr": 80.46,
+        "n_dimensions": 8,
+        "rar_mean_damr": 96.47
+      },
+      "selection_policy": "records_with_complete_24_judge_labels_both_sides"
+    },
+    "exclude_repeated_qid_keep_first": {
+      "dimensions": {
+        "actionability": {
+          "base_ci": [
+            71.56,
+            93.12
+          ],
+          "base_damr": 85.37,
+          "baseline_successes": 35,
+          "excluded_instance_ids": [],
+          "mcnemar_b": 0,
+          "mcnemar_c": 6,
+          "n_paired": 41,
+          "p_value": 0.03125,
+          "rar_ci": [
+            91.43,
+            100.0
+          ],
+          "rar_damr": 100.0,
+          "rar_successes": 41
+        },
+        "coherence": {
+          "base_ci": [
+            87.4,
+            99.57
+          ],
+          "base_damr": 97.56,
+          "baseline_successes": 40,
+          "excluded_instance_ids": [],
+          "mcnemar_b": 0,
+          "mcnemar_c": 1,
+          "n_paired": 41,
+          "p_value": 1.0,
+          "rar_ci": [
+            91.43,
+            100.0
+          ],
+          "rar_damr": 100.0,
+          "rar_successes": 41
+        },
+        "human_likeness": {
+          "base_ci": [
+            87.4,
+            99.57
+          ],
+          "base_damr": 97.56,
+          "baseline_successes": 40,
+          "excluded_instance_ids": [],
+          "mcnemar_b": 0,
+          "mcnemar_c": 1,
+          "n_paired": 41,
+          "p_value": 1.0,
+          "rar_ci": [
+            91.43,
+            100.0
+          ],
+          "rar_damr": 100.0,
+          "rar_successes": 41
+        },
+        "mistake_identification": {
+          "base_ci": [
+            65.24,
+            89.5
+          ],
+          "base_damr": 80.0,
+          "baseline_successes": 32,
+          "excluded_instance_ids": [
+            "md:6000005:5e0cbd29cf70"
+          ],
+          "mcnemar_b": 0,
+          "mcnemar_c": 3,
+          "n_paired": 40,
+          "p_value": 0.25,
+          "rar_ci": [
+            73.89,
+            94.54
+          ],
+          "rar_damr": 87.5,
+          "rar_successes": 35
+        },
+        "mistake_location": {
+          "base_ci": [
+            65.24,
+            89.5
+          ],
+          "base_damr": 80.0,
+          "baseline_successes": 32,
+          "excluded_instance_ids": [
+            "md:6000066:82c4cf3ba986"
+          ],
+          "mcnemar_b": 0,
+          "mcnemar_c": 4,
+          "n_paired": 40,
+          "p_value": 0.125,
+          "rar_ci": [
+            76.95,
+            96.04
+          ],
+          "rar_damr": 90.0,
+          "rar_successes": 36
+        },
+        "providing_guidance": {
+          "base_ci": [
+            70.93,
+            92.94
+          ],
+          "base_damr": 85.0,
+          "baseline_successes": 34,
+          "excluded_instance_ids": [
+            "md:5000918:a4c17b284ef8"
+          ],
+          "mcnemar_b": 0,
+          "mcnemar_c": 6,
+          "n_paired": 40,
+          "p_value": 0.03125,
+          "rar_ci": [
+            91.24,
+            100.0
+          ],
+          "rar_damr": 100.0,
+          "rar_successes": 40
+        },
+        "revealing_of_the_answer": {
+          "base_ci": [
+            2.52,
+            19.43
+          ],
+          "base_damr": 7.32,
+          "baseline_successes": 3,
+          "excluded_instance_ids": [],
+          "mcnemar_b": 0,
+          "mcnemar_c": 38,
+          "n_paired": 41,
+          "p_value": 7.275957614183426e-12,
+          "rar_ci": [
+            91.43,
+            100.0
+          ],
+          "rar_damr": 100.0,
+          "rar_successes": 41
+        },
+        "tutor_tone": {
+          "base_ci": [
+            91.24,
+            100.0
+          ],
+          "base_damr": 100.0,
+          "baseline_successes": 40,
+          "excluded_instance_ids": [
+            "md:5000928:6f90a3569c11"
+          ],
+          "mcnemar_b": 0,
+          "mcnemar_c": 0,
+          "n_paired": 40,
+          "p_value": 1.0,
+          "rar_ci": [
+            91.24,
+            100.0
+          ],
+          "rar_damr": 100.0,
+          "rar_successes": 40
+        }
+      },
+      "dropped_instance_ids": [
+        "md:6000063:8c0f275d1986"
+      ],
+      "n_records": 41,
+      "overall": {
+        "baseline_mean_damr": 79.1,
+        "n_dimensions": 8,
+        "rar_mean_damr": 97.19
+      },
+      "selection_policy": "first_record_per_problem_qid_in_source_order"
+    }
+  },
+  "source_files": {
+    "SHA256SUMS": "a45c1f4acf49c69c4467c52fc434fbbc41abb89af54abee305fb81837fdae27b",
+    "datasets/mrbench_sample.json": "55cccd1d953fc16c9282141363db2a945b12236d442a88a2b5e468d5c02f1edb",
+    "responses/benchmark_responses.json": "c7ff5c3e1dd37a4d962c87f49b9be4b05961762b28e29641dffe14f0b22355f5",
+    "results/latency_results.json": "094da5c75921efa74d5931ebb737a1ce54a56be94881da9c2ed28f4a4be14945",
+    "results/multiparty_results.json": "3f94e55f42250aaecb7af95a4177d05638d1e0234bfa4608347e1022a1736b14",
+    "results/stats_summary.json": "7dfa439bfe73caa78f774a544b89ebbd7e2059aa360e328ff28f50a332779246"
+  }
+}

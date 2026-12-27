@@ -1,0 +1,36 @@
+{
+  "n_clean": 5,
+  "clean_threshold_ms": 3000,
+  "stages": {
+    "plan": {
+      "mean": 1166.7,
+      "median": 1066.3,
+      "sd": 180.8,
+      "min": 979.1
+    },
+    "retrieve": {
+      "mean": 0.0,
+      "median": 0.0,
+      "sd": 0.0,
+      "min": 0.0
+    },
+    "reason": {
+      "mean": 1293.0,
+      "median": 1317.2,
+      "sd": 94.4,
+      "min": 1170.9
+    },
+    "reflect": {
+      "mean": 1510.4,
+      "median": 1485.1,
+      "sd": 333.1,
+      "min": 1117.2
+    },
+    "total": {
+      "mean": 3970.1,
+      "median": 3874.9,
+      "sd": 455.7,
+      "min": 3550.4
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "n": 42,
+  "dimensions": {
+    "mistake_identification": {
+      "base_damr": 76.2,
+      "rar_damr": 83.3,
+      "base_ci": [
+        61.5,
+        86.5
+      ],
+      "rar_ci": [
+        69.4,
+        91.7
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 3,
+      "p_value": 0.25
+    },
+    "mistake_location": {
+      "base_damr": 76.2,
+      "rar_damr": 85.7,
+      "base_ci": [
+        61.5,
+        86.5
+      ],
+      "rar_ci": [
+        72.2,
+        93.3
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 4,
+      "p_value": 0.125
+    },
+    "revealing_of_the_answer": {
+      "base_damr": 9.5,
+      "rar_damr": 100.0,
+      "base_ci": [
+        3.8,
+        22.1
+      ],
+      "rar_ci": [
+        91.6,
+        100.0
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 38,
+      "p_value": 7.275957614183426e-12
+    },
+    "providing_guidance": {
+      "base_damr": 83.3,
+      "rar_damr": 100.0,
+      "base_ci": [
+        69.4,
+        91.7
+      ],
+      "rar_ci": [
+        91.6,
+        100.0
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 7,
+      "p_value": 0.015625
+    },
+    "actionability": {
+      "base_damr": 85.7,
+      "rar_damr": 100.0,
+      "base_ci": [
+        72.2,
+        93.3
+      ],
+      "rar_ci": [
+        91.6,
+        100.0
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 6,
+      "p_value": 0.03125
+    },
+    "coherence": {
+      "base_damr": 97.6,
+      "rar_damr": 100.0,
+      "base_ci": [
+        87.7,
+        99.6
+      ],
+      "rar_ci": [
+        91.6,
+        100.0
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 1,
+      "p_value": 1.0
+    },
+    "tutor_tone": {
+      "base_damr": 97.6,
+      "rar_damr": 100.0,
+      "base_ci": [
+        87.7,
+        99.6
+      ],
+      "rar_ci": [
+        91.6,
+        100.0
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 1,
+      "p_value": 1.0
+    },
+    "human_likeness": {
+      "base_damr": 97.6,
+      "rar_damr": 100.0,
+      "base_ci": [
+        87.7,
+        99.6
+      ],
+      "rar_ci": [
+        91.6,
+        100.0
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 1,
+      "p_value": 1.0
+    }
+  },
+  "irr": {
+    "cohen_kappa_pairwise": {
+      "qwen3.8-27b vs gpt-oss-20b": 0.531,
+      "qwen3.8-27b vs gpt-oss-120b": 0.531,
+      "gpt-oss-20b vs gpt-oss-120b": 0.747
+    },
+    "mean_cohen_kappa": 0.603,
+    "krippendorff_alpha": 0.92
+  }
+}
