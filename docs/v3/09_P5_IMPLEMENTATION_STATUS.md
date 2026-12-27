@@ -84,9 +84,9 @@ The Python distribution is versioned `3.0.0`. Existing `AMXFL` and
 policy, RAR, experiment, and replay APIs are additive exports.
 
 The CFF and CodeMeta publication metadata describe the archived
-paper/reproducibility release (archive version `3.0.2`), while the Python
+paper/reproducibility release (archive version `3.1.0`), while the Python
 package and P5 release bundle remain `3.0.0`. The reviewed publication copy
-keeps the `3.0.2` archive version label but omits the superseded Zenodo
+uses the `3.1.0` release/archive version label but omits the superseded Zenodo
 version DOI pending minting of a DOI for the reviewed release.
 
 ## Wall-clock profiling and process conformance

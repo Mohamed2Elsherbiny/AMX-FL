@@ -67,7 +67,7 @@ Default retention/consent TTL is 30 days and is configurable via policy.
 
 - `CITATION.cff`: public author identity (`Mohamed Ibrahim Abdelaziz`,
   Independent Researcher, ORCID `0009-0008-9652-2159`, email), archive version
-  `3.0.2` (date `2026-12-25`), repository URL, dual `MIT` and `CC-BY-4.0`
+  `3.1.0` (date `2026-12-27`), repository URL, dual `MIT` and `CC-BY-4.0`
   license identifiers, no anonymous placeholder, and preferred-citation without
   "under review". No Zenodo DOI is asserted for this reviewed release; a new
   version DOI will be minted when it is archived.
@@ -79,7 +79,7 @@ Default retention/consent TTL is 30 days and is configurable via policy.
   non-determinism, v3 re-judge provenance, synthetic simulation caveat, and
   no-human-subjects statement.
 - `codemeta.json`: valid CodeMeta JSON with public identity, mixed licenses,
-  Python 3.11+ runtime, archive version `3.0.2`, honest `creativeWorkStatus`
+  Python 3.11+ runtime, archive version `3.1.0`, honest `creativeWorkStatus`
   (submission canceled; venue not yet decided), repository URL, and no
   placeholders or fabricated identifiers.
 - `README.md`: public identity/status, no stale README result numbers, v2
@@ -101,7 +101,8 @@ removed from metadata pending a new DOI for the reviewed release; and the
 placeholder prework-video URL in `legacy/vr_chatroom/static/index.html` was
 replaced, with `legacy/SHA256SUMS` and `legacy/README.md` updated to document
 the versioned change. The manuscript's scientific wording and compiled PDF were
-also revised during review.
+also revised during review. The reviewed release is tagged `v3.1.0` and
+uses archive version `3.1.0` in the CFF and CodeMeta metadata.
 
 ---
 

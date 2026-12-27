@@ -3,8 +3,8 @@
   "@type": "SoftwareSourceCode",
   "name": "AMX-FL / RAR: Reproducibility package for Designing an Agentic Moderator for Immersive Flipped Learning",
   "description": "Reproducibility package for the RAR (Retrieve-Augmented Reflection) moderator manuscript: manuscript source and PDF, frozen v1 evaluation evidence, deterministic versioned v2 and v3 evaluation/statistics pipelines, AMX-FL 3.0 policy-governed coordination runtime and offline P5 experiment harness, learner-data governance services, transport-agnostic WebXR gateway adapter, legacy reference prototype, and provenance/tests. No Zenodo DOI is asserted for this reviewed release; a new version DOI will be minted when it is archived.",
-  "version": "3.0.2",
-  "datePublished": "2026-12-25",
+  "version": "3.1.0",
+  "datePublished": "2026-12-27",
   "codeRepository": "https://github.com/Mohamed2Elsherbiny/AMX-FL",
   "license": [
     "https://spdx.org/licenses/MIT.html",

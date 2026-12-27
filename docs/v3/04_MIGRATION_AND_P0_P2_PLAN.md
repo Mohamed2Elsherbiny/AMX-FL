@@ -48,7 +48,7 @@ No source, test, benchmark, legacy, paper, or release-draft file was modified fo
 | `providers/*` | Provider-neutral model contracts, deterministic fake provider, OpenAI-compatible HTTP adapter. | **Reuse.** | Add per-run budget/usage ledger and recorded output references for replay; no provider calls in P1/P2 core tests. |
 | `evaluation/*` | Deterministic v2/v3 benchmark/statistics/re-judge tooling; frozen output trees. | **Preserve untouched; create separate v3 evaluation suite later.** | Do not alter v1/v2/v3 calculations or artifacts; new E0–E4/fault/ablation code writes new versioned paths only. |
 | `tests/` | 133 unit/contract/integration/baseline-integrity tests. | **Freeze as regression suite; add `tests/v3/`.** | Existing tests must keep passing unchanged; add compatibility checks that `AMXFL()` imports and behavior are unchanged. |
-| `pyproject.toml` | Package metadata (`version 0.1.0`, Pydantic/PyYAML core, optional HTTP/dev). | **Keep for now; version bump only at release/ADR.** | Package version does not match README's "2.0" naming; later resolved at release (package `3.0.0`, archive `3.0.2`). |
+| `pyproject.toml` | Package metadata (`version 0.1.0`, Pydantic/PyYAML core, optional HTTP/dev). | **Keep for now; version bump only at release/ADR.** | Package version does not match README's "2.0" naming; later resolved at release (package `3.0.0`, release archive `3.1.0`). |
 
 ### 1.3 Key findings that shape the migration
 

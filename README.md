@@ -25,7 +25,7 @@ no DOI is asserted here yet.
 
 > Abdelaziz, M. I. (2026). *Designing an Agentic Moderator for Immersive
 > Flipped Learning: The Retrieve-Augmented Reflection (RAR) Architecture*
-> (v3.0.2). Working paper. https://github.com/Mohamed2Elsherbiny/AMX-FL
+> (v3.1.0). Working paper. https://github.com/Mohamed2Elsherbiny/AMX-FL
 
 Cite the repository until the reviewed release receives its Zenodo DOI; replace
 this citation with the minted version DOI once it is published.
